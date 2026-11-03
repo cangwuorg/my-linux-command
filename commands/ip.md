@@ -31,23 +31,9 @@ OBJECT := { link | address | addrlabel | route | rule | neigh | ntable |
 -r：显示主机时，不使用IP地址，而使用主机的域名。
 ```
 
-###  选项
+### 选项
 
-```shell
-OPTIONS := { -V[ersion] | -s[tatistics] | -d[etails] | -r[esolve] |
-        -h[uman-readable] | -iec |
-        -f[amily] { inet | inet6 | ipx | dnet | bridge | link } |
-        -4 | -6 | -I | -D | -B | -0 |
-        -l[oops] { maximum-addr-flush-attempts } |
-        -o[neline] | -t[imestamp] | -ts[hort] | -b[atch] [filename] |
-        -rc[vbuf] [size] | -n[etns] name | -a[ll] }
-        
-网络对象：指定要管理的网络对象；
-具体操作：对指定的网络对象完成具体操作；
-help：显示网络对象支持的操作命令的帮助信息。
-```
-
-###  实例 
+### 实例
 
 ```shell
 ip link show                    # 显示网络接口信息
@@ -60,6 +46,12 @@ ip link set eth0 mtu 1400        # 设置网卡最大传输单元
 ip addr show     # 显示网卡IP信息
 ip addr add 192.168.0.1/24 dev eth0 # 为eth0网卡添加一个新的IP地址192.168.0.1
 ip addr del 192.168.0.1/24 dev eth0 # 为eth0网卡删除一个IP地址192.168.0.1
+
+# 添加辅助 IPv4 地址（同一网卡多个 IP，VPS 增加公网 IP 常用）
+ip addr add 203.0.113.7/24 dev eth0
+ip addr add 203.0.113.8/32 dev eth0    # 无网段其余地址时用 /32，避免多出无意义路由
+ip addr show dev eth0
+ip addr del 203.0.113.7/24 dev eth0
 
 ip route show # 显示系统路由
 ip route add default via 192.168.1.254   # 设置系统默认路由
@@ -131,6 +123,50 @@ default via 112.124.15.247 dev eth1
 
 ```shell
 ip link | grep -E '^[0-9]' | awk -F: '{print $2}'
+```
+
+**添加 IPv6 地址（VPS 常用）**
+
+```shell
+# 临时添加一个 IPv6 地址（重启失效）
+ip -6 addr add 2001:db8::10/64 dev eth0
+
+# 添加 IPv6 默认路由（网关可能是链路本地地址 fe80::1）
+ip -6 route add default via 2001:db8::1 dev eth0
+ip -6 route add default via fe80::1 dev eth0    # 网关为链路本地地址时的写法
+
+# 查看验证
+ip -6 addr show dev eth0
+ip -6 route show
+
+# 删除
+ip -6 addr del 2001:db8::10/64 dev eth0
+```
+
+IPv6 临时配置用 `ip -6`，持久化请写入 netplan（Ubuntu）或 ifcfg 文件（RHEL 系）。若地址添加报错 `Operation not permitted`，确认内核已启用 IPv6：`sysctl net.ipv6.conf.all.disable_ipv6` 应为 0。
+
+**添加/删除 IPv4 默认网关（临时）**
+
+```shell
+ip route replace default via 203.0.113.1 dev eth0    # replace：已存在则替换，不会报错
+ip route del default
+```
+
+> 远程改网关前先确认新网关可达（`ping 203.0.113.1`），否则会立刻失联；或用 `at now + 5 minutes reboot` 之类的保险措施。
+
+**启用/禁用 IPv6（sysctl 层面）**
+
+```shell
+# 临时启用全部接口的 IPv6
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
+
+# 临时禁用
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+
+# 持久化：写入 /etc/sysctl.d/99-ipv6.conf
+# net.ipv6.conf.all.disable_ipv6 = 0
+# net.ipv6.conf.default.disable_ipv6 = 0
 ```
 
 

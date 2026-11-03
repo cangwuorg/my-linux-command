@@ -55,6 +55,49 @@ resolvectl query --legend=no example.com
 - 持久化 DNS 配置在 VPS 上走 netplan（networkd renderer 的 `nameservers:`），resolvectl 的修改是运行时临时的。
 - 若系统没用 systemd-resolved（如部分 Debian 最小安装），此命令不存在，DNS 直接写在 `/etc/resolv.conf`。
 
+### Linux 设置 DNS 的几种方式（按持久性）
+
+**方式一：netplan（Ubuntu 18.04+，推荐，持久）**
+
+编辑 `/etc/netplan/01-dns.yaml`，然后 `sudo netplan apply`：
+
+```yaml
+network:
+  version: 2
+  ethernets:
+    eth0:
+      nameservers:
+        addresses: [8.8.8.8, 1.1.1.1]
+        search: [example.com]
+```
+
+**方式二：直接写 /etc/resolv.conf（无 systemd-resolved 的系统）**
+
+```shell
+nameserver 8.8.8.8
+nameserver 1.1.1.1
+options timeout:2 attempts:2 rotate
+```
+
+注意：若 `/etc/resolv.conf` 是指向 `run/systemd/resolve/stub-resolv.conf` 的符号链接（systemd-resolved 在管），手工编辑会被覆盖；先 `sudo rm /etc/resolv.conf` 再重建普通文件，或改用方式一。
+
+**方式三：NetworkManager（桌面/部分 VPS）**
+
+```shell
+nmcli con mod "有线连接 1" ipv4.dns "8.8.8.8 1.1.1.1"
+nmcli con mod "有线连接 1" ipv4.ignore-auto-dns yes   # 忽略 DHCP 下发的 DNS
+nmcli con up "有线连接 1"
+```
+
+**方式四：临时验证（不改文件）**
+
+```shell
+resolvectl dns eth0 8.8.8.8        # systemd-resolved 系统，重启失效
+dig @8.8.8.8 example.com           # 不改任何配置，直接指定 DNS 查询
+```
+
+验证生效：`resolvectl status`（或 `cat /etc/resolv.conf`），再 `dig example.com` 看 SERVER 行是否指向新 DNS。
+
 ### 参考链接
 
 - https://www.freedesktop.org/software/systemd/man/resolvectl.html
