@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CommandCard } from "../../components/CommandCard";
+import {
+  CATEGORIES,
+  CATEGORY_DESCRIPTIONS,
+  CATEGORY_SLUGS,
+  categoryCounts,
+  commands,
+} from "../../lib/commands";
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { category: CATEGORY_SLUGS[category] },
+  }));
+}
+
+const slug = Astro.params.category!;
+const category = CATEGORIES.find((item) => CATEGORY_SLUGS[item] === slug);
+
+if (!category) {
+  throw new Error(`未知分类：${slug}`);
+}
+
+const list = commands.filter((command) => command.category === category);
+const description = CATEGORY_DESCRIPTIONS[category];
+const otherCategories = CATEGORIES.filter((item) => item !== category);
+---
+
+<BaseLayout
+  title={`${category} · Linux 命令速查`}
+  description={`${category}类 Linux 命令汇总：${description}`}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <nav aria-label="面包屑" class="flex items-center gap-1.5 text-xs text-muted-foreground">
+      <a href="/" class="rounded-sm transition-colors duration-150 hover:text-foreground">首页</a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+      <span aria-current="page" class="text-foreground">{category}</span>
+    </nav>
+
+    <header class="mt-6 border-b border-border pb-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{category}</h1>
+        <span class="rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+          {list.length} 条命令
+        </span>
+      </div>
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>
+    </header>
+
+    <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map((command) => (
+        <CommandCard key={command.name} command={command} showCategory={false} />
+      ))}
+    </div>
+
+    <section class="mt-12 border-t border-border pt-8">
+      <h2 class="text-sm font-medium text-muted-foreground">浏览其他分类</h2>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {otherCategories.map((item) => (
+          <a
+            href={`/${CATEGORY_SLUGS[item]}/`}
+            class="flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground transition-colors duration-150 hover:border-primary/40 hover:text-foreground"
+          >
+            {item}
+            <span class="font-mono text-[10px]">{categoryCounts.get(item) ?? 0}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

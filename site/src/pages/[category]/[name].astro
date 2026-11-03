@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { CopyButton } from "../../components/CopyButton";
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
-import { commandByName, relatedCommands, commandPath, categorySlug } from "../../lib/commands";
+import { commandByName, relatedCommands, commandPath, categoryPath, categorySlug } from "../../lib/commands";
 import { stripCommandPreamble } from "../../lib/markdown";
 import contents from "../../data/command-content.json";
 
@@ -42,7 +42,7 @@ const related = command ? relatedCommands(command) : [];
       {command ? (
         <>
           <a
-            href={`/?category=${encodeURIComponent(command.category)}`}
+            href={categoryPath(command.category)}
             class="rounded-sm transition-colors duration-150 hover:text-foreground"
           >
             {command.category}

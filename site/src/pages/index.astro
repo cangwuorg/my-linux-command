@@ -9,12 +9,6 @@ import {
   hotCommandPath,
 } from "../lib/commands";
 
-const selectedCategory = Astro.url.searchParams.get("category") ?? "";
-const initialCategory =
-  selectedCategory && CATEGORIES.includes(selectedCategory as never)
-    ? selectedCategory
-    : "全部";
-
 const stats = [
   { label: "已收录命令", value: commands.length, target: "category-heading" },
   { label: "命令分类", value: CATEGORIES.length, target: "category-heading" },
@@ -131,7 +125,7 @@ const stats = [
     </section>
 
     <div class="mt-16 sm:mt-20">
-      <CategoryBrowser client:load initialCategory={initialCategory} />
+      <CategoryBrowser client:load />
     </div>
   </div>
 </BaseLayout>

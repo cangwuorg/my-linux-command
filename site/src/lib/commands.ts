@@ -30,8 +30,27 @@ export const CATEGORY_SLUGS: Record<Category, string> = {
   其他: "misc",
 };
 
+export const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
+  文件管理: "文件与目录操作、磁盘分区、挂载与文件系统维护。",
+  文本处理: "文本查看、检索、替换、格式化与编码转换。",
+  网络: "网络配置、连通性测试、抓包、传输与无线连接。",
+  系统管理: "进程、服务、内核、日志、启动引导与系统信息。",
+  开发工具: "编译构建、调试、版本控制与编程语言运行时。",
+  云原生: "容器、Kubernetes、镜像构建与基础设施工具。",
+  压缩备份: "归档打包、压缩解压与备份传输。",
+  用户权限: "账户与用户组管理、权限提升与访问控制。",
+  软件包: "各发行版的包管理器、仓库与镜像源配置。",
+  编辑器: "命令行文本编辑器的使用与配置。",
+  Shell内建: "Shell 自身提供的命令与脚本编程能力。",
+  其他: "不便归类的数值计算与杂项工具。",
+};
+
 export function categorySlug(category: Category): string {
   return CATEGORY_SLUGS[category];
+}
+
+export function categoryPath(category: Category): string {
+  return `/${categorySlug(category)}/`;
 }
 
 export function commandPath(command: Pick<CommandEntry, "name" | "category">): string {
