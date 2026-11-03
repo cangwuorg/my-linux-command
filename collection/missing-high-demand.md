@@ -7,3 +7,5 @@
 - kind / minikube / k9s / kustomize / helm / helmfile
 - skopeo / buildah / nerdctl / crane / dive / lazydocker
 - argocd / terraform / ansible-playbook / vagrant / colima / distrobox
+
+VPS 网络配置补充（2026-11-03）：netplan、resolvectl、wg 已补充。
