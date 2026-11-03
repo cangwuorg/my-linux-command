@@ -1,4 +1,4 @@
-import { ArrowRight, FolderTree, Search, Terminal } from "lucide-react";
+import { ArrowRight, Terminal } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { CategoryBrowser, type CategorySelection } from "../components/CategoryBrowser";
 import { CommandCard } from "../components/CommandCard";
@@ -59,16 +59,28 @@ export function HomePage() {
 
           <dl className="mx-auto mt-10 grid max-w-2xl grid-cols-3 divide-x divide-border rounded-lg border border-border bg-card/70 backdrop-blur-sm">
             {[
-              { label: "已收录命令", value: commands.length },
-              { label: "命令分类", value: CATEGORIES.length },
-              { label: "热门推荐", value: hotCommands.length },
+              { label: "已收录命令", value: commands.length, target: "category-heading" },
+              { label: "命令分类", value: CATEGORIES.length, target: "category-heading" },
+              { label: "热门推荐", value: hotCommands.length, target: "hot-heading" },
             ].map((item) => (
-              <div key={item.label} className="px-3 py-3 text-center sm:py-4">
-                <dt className="text-[11px] text-muted-foreground">{item.label}</dt>
+              <a
+                key={item.label}
+                href={`#${item.target}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  document
+                    .getElementById(item.target)
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="group block px-3 py-3 text-center transition-colors duration-150 hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:py-4"
+              >
+                <dt className="text-[11px] text-muted-foreground group-hover:text-foreground">
+                  {item.label}
+                </dt>
                 <dd className="mt-0.5 font-mono text-lg font-semibold sm:text-xl">
                   {item.value}
                 </dd>
-              </div>
+              </a>
             ))}
           </dl>
         </div>
@@ -112,35 +124,6 @@ export function HomePage() {
         <div className="mt-16 sm:mt-20">
           <CategoryBrowser selected={selected} onSelect={selectCategory} />
         </div>
-
-        <section className="mt-16 grid gap-3 sm:mt-20 sm:grid-cols-3" aria-label="使用提示">
-          {[
-            {
-              icon: Search,
-              title: "模糊搜索",
-              text: "支持命令名与描述混合匹配，输入即搜。",
-            },
-            {
-              icon: FolderTree,
-              title: "按分类浏览",
-              text: "从文件管理到 Shell 内建，按场景快速筛选。",
-            },
-            {
-              icon: Terminal,
-              title: "完整文档",
-              text: "保留原始 Markdown 内容，参数与示例一页读完。",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-lg border border-border bg-card p-5"
-            >
-              <item.icon size={18} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
-              <h2 className="mt-3 text-sm font-semibold">{item.title}</h2>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">{item.text}</p>
-            </div>
-          ))}
-        </section>
       </div>
     </>
   );
