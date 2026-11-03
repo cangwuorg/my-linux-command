@@ -19,8 +19,13 @@ function getSystemTheme(): Theme {
     : "light";
 }
 
+function getInitialTheme(): Theme {
+  if (typeof window === "undefined") return "light";
+  return readStoredTheme() ?? getSystemTheme();
+}
+
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => readStoredTheme() ?? getSystemTheme());
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
     const root = document.documentElement;

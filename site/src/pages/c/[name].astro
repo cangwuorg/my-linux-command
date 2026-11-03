@@ -1,0 +1,166 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CopyButton } from "../../components/CopyButton";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import { commandByName, relatedCommands } from "../../lib/commands";
+import { stripCommandPreamble } from "../../lib/markdown";
+import contents from "../../data/command-content.json";
+
+const processorPromise = createMarkdownProcessor({
+  gfm: true,
+  syntaxHighlight: false,
+});
+
+export function getStaticPaths() {
+  return Array.from(commandByName.keys()).map((name) => ({ params: { name } }));
+}
+
+const { name } = Astro.params;
+const command = commandByName.get(name!);
+const markdown = contents[name!];
+const content = markdown ? stripCommandPreamble(markdown) : "";
+const html = content
+  ? (await (await processorPromise).render(content)).code
+  : "";
+const related = command ? relatedCommands(command) : [];
+---
+
+<BaseLayout
+  title={`${command?.name ?? name} · Linux 命令速查`}
+  description={command?.description ?? "该命令文档不存在。"}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <nav aria-label="面包屑" class="flex items-center gap-1.5 text-xs text-muted-foreground">
+      <a href="/" class="rounded-sm transition-colors duration-150 hover:text-foreground">
+        首页
+      </a>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+      {command ? (
+        <>
+          <a
+            href={`/?category=${encodeURIComponent(command.category)}`}
+            class="rounded-sm transition-colors duration-150 hover:text-foreground"
+          >
+            {command.category}
+          </a>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </>
+      ) : null}
+      <span aria-current="page" class="break-all font-mono text-foreground">
+        {command?.name ?? name}
+      </span>
+    </nav>
+
+    {command ? (
+      <>
+        <header class="mt-6 border-b border-border pb-8">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-sm border border-border bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+                  {command.category}
+                </span>
+                <span class="font-mono text-[11px] text-muted-foreground">
+                  man {command.name}
+                </span>
+              </div>
+              <h1 class="mt-3 break-all font-mono text-4xl font-semibold tracking-tight sm:text-5xl">
+                {command.name}
+              </h1>
+              <p class="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
+                {command.description}
+              </p>
+            </div>
+            <div class="flex flex-none flex-wrap items-center gap-2">
+              <CopyButton client:load name={command.name} />
+              <a
+                href="/"
+                aria-label="返回首页"
+                class="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-card px-4 text-sm text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                返回
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div class="min-w-0">
+            {content ? (
+              <article class="markdown-body" aria-label={`${command.name} 命令文档`} set:html={html} />
+            ) : (
+              <div
+                role="status"
+                class="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center"
+              >
+                <h2 class="text-base font-semibold">命令未收录</h2>
+                <p class="max-w-md text-sm leading-6 text-muted-foreground">
+                  没有找到「{command.name}」对应的命令文档。可以返回首页搜索，或从分类中浏览。
+                </p>
+                <a href="/" class="mt-1 inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm transition-colors duration-150 hover:bg-muted">
+                  返回首页搜索
+                </a>
+              </div>
+            )}
+          </div>
+
+          <aside class="lg:sticky lg:top-24 lg:self-start" aria-labelledby="related-heading">
+            <h2 id="related-heading" class="text-sm font-semibold">相关命令</h2>
+            <p class="mt-1 text-xs text-muted-foreground">
+              同属「{command.category}」
+            </p>
+            <div class="mt-4 space-y-2">
+              {related.map((relatedCommand) => (
+                <a
+                  key={relatedCommand.name}
+                  href={`/c/${encodeURIComponent(relatedCommand.name)}`}
+                  class="group flex min-h-11 flex-col justify-center rounded-md border border-border bg-card px-3 py-2.5 transition-colors duration-150 hover:border-primary/40 hover:bg-accent/40"
+                >
+                  <span class="font-mono text-sm font-medium">{relatedCommand.name}</span>
+                  <span class="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">
+                    {relatedCommand.description}
+                  </span>
+                </a>
+              ))}
+            </div>
+            <div class="mt-6 rounded-lg border border-border bg-card p-4">
+              <h2 class="text-sm font-semibold">继续搜索</h2>
+              <p class="mt-1 text-xs leading-5 text-muted-foreground">
+                想查其他命令？回到首页输入关键词，支持按用途模糊匹配。
+              </p>
+              <a href="/" class="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary transition-colors duration-150 hover:text-primary/80">
+                返回搜索
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </>
+    ) : (
+      <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+        <div
+          role="status"
+          class="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center"
+        >
+          <h2 class="text-base font-semibold">命令未收录</h2>
+          <p class="max-w-md text-sm leading-6 text-muted-foreground">
+            没有找到「{name}」对应的命令文档。可以返回首页搜索，或从分类中浏览。
+          </p>
+          <a href="/" class="mt-1 inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm transition-colors duration-150 hover:bg-muted">
+            返回首页搜索
+          </a>
+        </div>
+      </div>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import "../styles/global.css";
+import { ScrollProgress } from "../components/ScrollProgress";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { FloatingActions } from "../components/FloatingActions";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Linux 命令速查 · 最全的中文命令手册",
+  description = "最全的 Linux 命令中文速查手册，支持模糊搜索与分类浏览，覆盖 880+ 条命令。",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("tlc-theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          if (theme === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <ScrollProgress client:load />
+    <header class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-14 sm:px-6">
+        <a href="/" class="group flex items-center gap-2.5 rounded-md">
+          <span class="flex size-8 flex-none items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="text-sm font-semibold tracking-tight">Linux 命令速查</span>
+            <span class="mt-1 hidden font-mono text-[10px] tracking-wide text-muted-foreground sm:block">
+              the-linux-command
+            </span>
+          </span>
+        </a>
+        <div class="flex items-center gap-3">
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t border-border">
+      <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <p class="text-xs text-muted-foreground">
+          © 2026 the-linux-command · Linux命令的中文速查手册，基于{" "}
+          <a
+            href="https://github.com/jaywcjlove/linux-command"
+            target="_blank"
+            rel="noreferrer"
+            class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+          >
+            jaywcjlove项目
+          </a>
+          {" "}构建，并增加超200条命令。
+        </p>
+      </div>
+    </footer>
+    <FloatingActions client:load />
+  </body>
+</html>

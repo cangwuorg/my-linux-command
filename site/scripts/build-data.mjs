@@ -6,7 +6,7 @@ const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const repoRoot = path.resolve(siteDir, "..");
 const commandsDir = path.join(repoRoot, "commands");
 const dataDir = path.join(siteDir, "src", "data");
-const contentPath = path.join(siteDir, "public", "command-content.json");
+const contentPath = path.join(dataDir, "command-content.json");
 
 const categories = JSON.parse(
   fs.readFileSync(path.join(dataDir, "categories.json"), "utf8"),
@@ -268,7 +268,7 @@ const files = fs
   .sort((a, b) => a.localeCompare(b, "en"));
 
 fs.rmSync(contentPath, { force: true });
-fs.rmSync(path.join(siteDir, "public", "command-content"), {
+fs.rmSync(path.join(dataDir, "command-content"), {
   recursive: true,
   force: true,
 });

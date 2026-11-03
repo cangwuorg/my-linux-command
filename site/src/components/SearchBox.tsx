@@ -1,7 +1,6 @@
 import type { FuseResultMatch } from "fuse.js";
 import { Search, SearchX, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { matchIndices, searchCommands } from "../lib/search";
 import { Highlight } from "./Highlight";
@@ -14,7 +13,6 @@ function matchFor(
 }
 
 export function SearchBox({ onSelect }: { onSelect?: () => void }) {
-  const navigate = useNavigate();
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -83,9 +81,9 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
       const result = results[activeIndex];
       if (!result) return;
       event.preventDefault();
-      navigate(`/c/${encodeURIComponent(result.item.name)}`);
       setOpen(false);
       onSelect?.();
+      window.location.assign(`/c/${encodeURIComponent(result.item.name)}`);
       return;
     }
 
@@ -183,8 +181,8 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
                   const command = result.item;
                   return (
                     <li key={command.name} role="option" aria-selected={index === activeIndex} id={`${listboxId}-option-${index}`}>
-                      <Link
-                        to={`/c/${encodeURIComponent(command.name)}`}
+                      <a
+                        href={`/c/${encodeURIComponent(command.name)}`}
                         onMouseEnter={() => setActiveIndex(index)}
                         onClick={() => {
                           setOpen(false);
@@ -224,7 +222,7 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
                             />
                           </span>
                         </span>
-                      </Link>
+                      </a>
                     </li>
                   );
                 })}

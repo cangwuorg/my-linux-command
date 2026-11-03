@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import type { CommandEntry } from "../lib/commands";
 
 interface CommandCardProps {
@@ -10,8 +9,8 @@ interface CommandCardProps {
 
 export function CommandCard({ command, showCategory = false, to }: CommandCardProps) {
   return (
-    <Link
-      to={to ?? `/c/${encodeURIComponent(command.name)}`}
+    <a
+      href={to ?? `/c/${encodeURIComponent(command.name)}`}
       className="group flex min-h-24 flex-col justify-between gap-3 rounded-lg border border-border bg-card p-4 transition-colors duration-150 hover:border-primary/40 hover:bg-accent/40"
     >
       <div className="flex items-start justify-between gap-3">
@@ -36,6 +35,6 @@ export function CommandCard({ command, showCategory = false, to }: CommandCardPr
           </span>
         ) : null}
       </div>
-    </Link>
+    </a>
   );
 }

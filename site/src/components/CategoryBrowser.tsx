@@ -6,13 +6,13 @@ import { SectionHeading } from "./SectionHeading";
 export type CategorySelection = Category | "全部";
 
 interface CategoryBrowserProps {
-  selected: CategorySelection;
-  onSelect: (category: CategorySelection) => void;
+  initialCategory?: CategorySelection;
 }
 
 const PAGE_SIZE = 12;
 
-export function CategoryBrowser({ selected, onSelect }: CategoryBrowserProps) {
+export function CategoryBrowser({ initialCategory = "全部" }: CategoryBrowserProps) {
+  const [selected, setSelected] = useState<CategorySelection>(initialCategory);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const filtered =
     selected === "全部"
@@ -24,9 +24,23 @@ export function CategoryBrowser({ selected, onSelect }: CategoryBrowserProps) {
     setVisibleCount(PAGE_SIZE);
   }, [selected]);
 
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (selected === "全部") {
+        url.searchParams.delete("category");
+      } else {
+        url.searchParams.set("category", selected);
+      }
+      window.history.replaceState(null, "", url);
+    } catch {
+      // URL 读取失败时忽略，不影响分类切换。
+    }
+  }, [selected]);
+
   function handleSelect(category: CategorySelection) {
     setVisibleCount(PAGE_SIZE);
-    onSelect(category);
+    setSelected(category);
   }
 
   return (
@@ -35,7 +49,7 @@ export function CategoryBrowser({ selected, onSelect }: CategoryBrowserProps) {
         eyebrow="分类浏览"
         title="按用途查找命令"
         headingId="category-heading"
-        description="十个常见分类覆盖日常运维与开发场景，切换分类查看完整清单。"
+        description="十二个常见分类覆盖日常运维与开发场景，切换分类查看完整清单。"
       />
 
       <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
