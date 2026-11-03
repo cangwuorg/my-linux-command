@@ -4,6 +4,7 @@ import { FloatingActions } from "./components/FloatingActions";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { LoadingPanel } from "./components/StatePanels";
+import { ScrollProgress } from "./components/ScrollProgress";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
@@ -27,6 +28,7 @@ export function App() {
   return (
     <div className="flex min-h-dvh flex-col">
       <ScrollToTop />
+      <ScrollProgress />
       <SiteHeader />
       <main className="flex-1">
         <Suspense
