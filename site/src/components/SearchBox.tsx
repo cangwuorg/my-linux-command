@@ -13,7 +13,7 @@ function matchFor(
   return matches?.find((match) => match.key === key)?.indices;
 }
 
-export function SearchBox() {
+export function SearchBox({ onSelect }: { onSelect?: () => void }) {
   const navigate = useNavigate();
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -84,6 +84,8 @@ export function SearchBox() {
       if (!result) return;
       event.preventDefault();
       navigate(`/c/${encodeURIComponent(result.item.name)}`);
+      setOpen(false);
+      onSelect?.();
       return;
     }
 
@@ -184,7 +186,10 @@ export function SearchBox() {
                       <Link
                         to={`/c/${encodeURIComponent(command.name)}`}
                         onMouseEnter={() => setActiveIndex(index)}
-                        onClick={() => setOpen(false)}
+                        onClick={() => {
+                          setOpen(false);
+                          onSelect?.();
+                        }}
                         className={`flex min-h-14 items-start gap-3 rounded-md px-3 py-2.5 transition-colors duration-150 ${
                           index === activeIndex ? "bg-accent" : "hover:bg-accent/60"
                         }`}

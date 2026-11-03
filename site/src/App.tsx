@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import { FloatingActions } from "./components/FloatingActions";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { LoadingPanel } from "./components/StatePanels";
@@ -43,6 +44,7 @@ export function App() {
         </Suspense>
       </main>
       <SiteFooter />
+      <FloatingActions />
     </div>
   );
 }
