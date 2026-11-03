@@ -2,7 +2,7 @@
 
 最全的 Linux 命令中文速查手册 —— 以 [jaywcjlove/linux-command](https://github.com/jaywcjlove/linux-command) 为基础，融合 8 个权威来源扩展而成。
 
-- 880 个命令文档，全部中文
+- 895 个命令文档，全部中文
 - 12 个分类，支持模糊搜索（Fuse.js）
 - Astro 静态站：每个命令一个真实 HTML 页面，可直接被搜索引擎收录
 
@@ -11,8 +11,8 @@
 | 来源 | 说明 |
 |---|---|
 | 上游基础 | jaywcjlove/linux-command（621 个中文命令文档） |
-| 新增扩展 | 259 个文档：239 条来自 RockyLinux Admin Guide、freeCodeCamp Handbook、101-linux-commands、ss64.com/bash、Nikoo Cheat-Sheet、GeeksforGeeks、labex、Iowa State Guide 的命令清单，另有 17 个云原生工具（kind、helm、terraform、argocd 等）以及 netplan、resolvectl、wg、docker-compose、everything 等补充 |
-| 合计 | 880 个命令文档 |
+| 新增扩展 | 274 个文档：239 条来自 RockyLinux Admin Guide、freeCodeCamp Handbook、101-linux-commands、ss64.com/bash、Nikoo Cheat-Sheet、GeeksforGeeks、labex、Iowa State Guide 的命令清单；另有 17 个云原生工具（kind、helm、terraform、argocd 等）、netplan、resolvectl、wg、docker-compose、everything、Arch Linux 工具链（yay/paru/makepkg/pacstrap/arch-chroot 等）与国内镜像源替换、Wi-Fi 连接教程 |
+| 合计 | 895 个命令文档 |
 
 ## 目录结构
 
@@ -88,7 +88,7 @@ npm run preview
    | Node 版本 | `22.11.0` |
 
 3. **把生产分支改为 `master`**：平台默认 `main`，本仓库没有 `main`，不改的话 push 不会触发生产部署。
-4. 点击部署，日志出现 `882 page(s) built` 即成功，平台会给出 `*.edgeone.app` 域名。之后每次 push 到 `master` 自动重新部署。
+4. 点击部署，日志出现 `897 page(s) built` 即成功，平台会给出 `*.edgeone.app` 域名。之后每次 push 到 `master` 自动重新部署。
 
 自定义域名：控制台 → 项目 → 域名管理。加速区域选「中国大陆」需域名已完成 ICP 备案；选「全球（不含中国大陆）」免备案。按提示到 DNS 服务商添加 CNAME 记录。
 
@@ -145,7 +145,7 @@ jobs:
 cd site && npm ci && npm run build && npm run preview
 ```
 
-检查三个地址：`/`、一个详情页（如 `/c/ssh`）、一个不存在的命令（应返回 404 页面）。
+检查三个地址：`/`、一个详情页（如 `/system-admin/ps`）、一个不存在的命令（应返回 404 页面）。
 
 ### 版本约束
 
@@ -166,7 +166,7 @@ Astro 版本直接受构建环境 Node 版本限制：
 | `Output directory dist does not exist` | 根目录没填 `site`，构建在仓库根执行了 |
 | `engine "node" is incompatible` | 升级了 Astro 6/7，回退到 5.x 或提高 Node 版本 |
 | push 后不自动部署 | 生产分支仍是 `main`，改成 `master` |
-| `/c/ssh` 返回 404 | 确认没有把 `build.format` 改成 `file`；默认目录格式生成 `c/ssh/index.html` |
+| `/system-admin/ps` 返回 404 | 确认没有把 `build.format` 改成 `file`；默认目录格式生成 `system-admin/ps/index.html` |
 | `npm ci` 报错 | 确认 `site/package-lock.json` 已提交；临时改用 `npm install` |
 | 首页样式错乱 | 检查是否漏构建 `scripts/build-data.mjs`（`npm run build` 的 `prebuild` 自动执行） |
 | 自定义域名无法访问 | 中国大陆加速区域必须完成 ICP 备案 |

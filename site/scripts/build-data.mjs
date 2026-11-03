@@ -138,7 +138,8 @@ const NEW_COMMAND_CATEGORIES = {
   网络: [
     "dip", "exim", "httpd", "iptraf-ng", "iw", "iwconfig", "mailx", "mutt",
     "newaliases", "nft", "nload", "postfix", "pppstats", "rdate", "sntp",
-    "ssmtp", "uulog", "uuname", "vnstat", "whois", "ytalk",
+    "ssmtp", "uulog", "uuname", "vnstat", "whois", "ytalk", "iwctl",
+    "wifi",
   ],
   系统管理: [
     "acpi", "acpid", "apmd", "atd", "chvt", "cron", "cupsd", "disable",
@@ -155,7 +156,8 @@ const NEW_COMMAND_CATEGORIES = {
     "update-rc.d", "uuidgen", "vgs", "vlock", "wg", "xfs_growfs",
     "xeyes", "zdump", "cmatrix", "lndir", "amixer", "aumix", "info", "man",
     "whatis", "tldr", "minicom", "mysqldump", "mysqlshow", "printcap", "ram",
-    "tabs", "wl-copy", "wl-paste", "docker-compose",
+    "tabs", "wl-copy", "wl-paste", "docker-compose", "arch-chroot",
+    "archinstall", "genfstab", "pacstrap",
   ],
   云原生: [
     "kind", "minikube", "k9s", "kustomize", "helmfile", "argocd", "skopeo",
@@ -165,7 +167,9 @@ const NEW_COMMAND_CATEGORIES = {
   用户权限: ["adduser", "deluser", "newgrp", "pinky", "rwho", "vipw", "visudo"],
   软件包: [
     "apt", "apt-cache", "emerge", "flatpak", "repoquery", "snap",
-    "yumdownloader", "zypper",
+    "yumdownloader", "zypper", "archlinux-mirrors", "checkupdates",
+    "makepkg", "pacman-key", "paccache", "paru", "rankmirrors",
+    "reflector", "yay",
   ],
   压缩备份: [
     "lzip", "lzma", "lzop", "pax", "rar", "rmt", "unshar", "zdiff",
