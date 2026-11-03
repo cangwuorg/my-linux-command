@@ -1,0 +1,244 @@
+# 新增命令清单（8 个来源汇总后，减去现有 621 个命令）
+
+共 240 个新命令（已剔除 shell 语法关键字）。格式：`命令名` — 来源
+
+- `access` — gfg, labex
+- `accton` — gfg, labex
+- `aclocal` — gfg, labex
+- `acpi` — gfg, labex
+- `acpid` — gfg, labex
+- `addr2line` — gfg, labex
+- `adduser` — labex, nikoo, rocky
+- `agetty` — gfg, labex
+- `amixer` — gfg, labex
+- `aplay` — 101, gfg, labex
+- `aplaymidi` — gfg, labex
+- `apmd` — labex
+- `apt` — 101, gfg, labex, nikoo, ss64
+- `apt-cache` — nikoo
+- `aspell` — gfg, labex, ss64
+- `atd` — gfg, labex
+- `aumix` — labex
+- `autoconf` — gfg, labex
+- `autoheader` — gfg, labex
+- `automake` — gfg, labex
+- `autoreconf` — gfg, labex
+- `autoupdate` — gfg, labex
+- `banner` — 101, gfg, labex
+- `base32` — ss64
+- `bash` — iastate, labex, rocky, ss64
+- `biff` — gfg, labex
+- `bison` — gfg, labex
+- `cc` — gfg, labex
+- `cfdisk` — 101, gfg, labex, rocky, ss64
+- `chrt` — gfg, labex
+- `chvt` — gfg, labex
+- `cmake` — labex
+- `cmatrix` — 101
+- `colcrt` — gfg
+- `cpp` — gfg, labex
+- `cron` — gfg, labex, ss64
+- `cscope` — labex
+- `ctags` — gfg, labex
+- `cupsd` — gfg, labex
+- `cvs` — labex
+- `ddrescue` — ss64
+- `ddrescuelog` — ss64
+- `deluser` — nikoo
+- `dip` — labex
+- `dir` — 101, gfg, labex, ss64
+- `disable` — labex
+- `dosfsck` — gfg, labex
+- `dracut` — nikoo
+- `dumpe2fs` — gfg, labex
+- `efibootmgr` — nikoo
+- `efivar` — nikoo
+- `emerge` — labex
+- `exim` — nikoo
+- `expect` — gfg, labex
+- `factor` — 101, gfg, labex
+- `faillog` — nikoo
+- `fbset` — labex
+- `fc-cache` — labex
+- `fc-list` — labex
+- `fdformat` — labex, ss64
+- `flatpak` — labex
+- `format` — ss64
+- `fsck-ext2` — labex
+- `fsck-minix` — labex
+- `g++` — gfg, labex
+- `gawk` — labex, ss64
+- `getopts` — ss64
+- `getty` — labex
+- `glances` — nikoo
+- `gparted` — rocky
+- `grub-editenv` — nikoo
+- `grub-install` — nikoo
+- `grub-mkconfig` — nikoo
+- `grub-reboot` — nikoo
+- `grub-set-default` — nikoo
+- `grub2-install` — nikoo
+- `grub2-mkpasswd-pbkdf2` — rocky
+- `grub2-set-password` — rocky
+- `grub2-setpassword` — rocky
+- `grubby` — nikoo
+- `gs` — labex
+- `hash` — labex, ss64
+- `httpd` — labex
+- `import` — gfg, labex, ss64
+- `ionice` — 101
+- `iptraf-ng` — nikoo
+- `iw` — ss64
+- `iwconfig` — gfg, labex
+- `klist` — ss64
+- `link` — ss64
+- `lndir` — labex
+- `loadkeys` — labex
+- `locale` — labex
+- `localectl` — labex
+- `lpd` — labex
+- `lprint` — ss64
+- `lprintd` — ss64
+- `lprintq` — ss64
+- `lshw` — gfg, labex
+- `lvs` — rocky
+- `lzip` — rocky
+- `lzma` — rocky
+- `lzop` — rocky
+- `mailx` — nikoo
+- `mandoc` — ss64
+- `mattrib` — labex
+- `mbadblocks` — labex
+- `mc` — labex
+- `mcd` — labex
+- `mcopy` — labex
+- `mdadm` — labex
+- `mdel` — labex
+- `mdeltree` — labex
+- `mdir` — labex
+- `mdu` — labex
+- `mformat` — labex
+- `mingetty` — labex
+- `minicom` — labex
+- `mkdosfs` — labex
+- `mkfifo` — ss64
+- `mkfile` — ss64
+- `mkfs-ext2` — labex
+- `mkfs-minix` — labex
+- `mkfs-msdos` — labex
+- `mkfs.ext4` — 101
+- `mkfs.xfs` — 101
+- `mkinitcpio` — nikoo
+- `mlabel` — labex
+- `mmd` — labex
+- `mmount` — labex
+- `mmove` — labex
+- `mmv` — ss64
+- `mokutil` — nikoo
+- `most` — ss64
+- `mpartition` — labex
+- `mrd` — labex
+- `mread` — labex
+- `mren` — labex
+- `mshowfat` — labex
+- `mtoolstest` — labex
+- `mtype` — labex
+- `mutt` — nikoo
+- `mzip` — labex
+- `nc-netcat` — labex
+- `netcat-nc` — labex
+- `newaliases` — labex
+- `newgrp` — labex, nikoo, rocky
+- `nft` — ss64
+- `nload` — nikoo
+- `notify-send` — ss64
+- `op` — ss64
+- `open` — fcc, ss64
+- `pax` — rocky
+- `perf` — ss64
+- `pinky` — gfg, labex
+- `pm-hibernate` — nikoo, rocky
+- `pm-suspend` — nikoo, rocky
+- `pm-suspend-hybrid` — nikoo, rocky
+- `postfix` — nikoo
+- `pppstats` — labex
+- `printcap` — ss64
+- `printenv` — 101, fcc, gfg, ss64
+- `procinfo` — labex
+- `psnice` — labex
+- `python` — labex
+- `ram` — ss64
+- `ranlib` — gfg, labex
+- `rar` — labex, ss64
+- `rdate` — labex
+- `readarray` — ss64
+- `readlink` — gfg, labex
+- `remsync` — ss64
+- `repoquery` — rocky
+- `reset` — gfg, labex
+- `resize2fs` — 101
+- `resolvectl` — nikoo
+- `rg` — ss64
+- `rmt` — labex
+- `rwho` — labex
+- `sdiff` — gfg, labex, ss64
+- `setconsole` — labex
+- `setleds` — labex
+- `setserial` — labex
+- `sfdisk` — labex
+- `showkey` — gfg, labex
+- `shred` — gfg, labex
+- `sl` — 101
+- `sliplogin` — labex
+- `smbd` — labex
+- `smbstatus` — labex
+- `snap` — labex
+- `sndconfig` — labex
+- `sntp` — ss64
+- `spd-say` — 101
+- `ssmtp` — nikoo
+- `svn` — labex
+- `swatch` — labex
+- `symlinks` — labex
+- `systemd-resolve` — nikoo
+- `tabs` — ss64
+- `testparm` — labex
+- `timeout` — ss64
+- `tldr` — fcc
+- `tsort` — ss64
+- `tune2fs` — labex
+- `units` — labex, ss64
+- `unix2dos` — gfg, labex, ss64
+- `unshar` — ss64
+- `update-grub` — nikoo
+- `update-initramfs` — nikoo
+- `update-rc-d` — labex
+- `uudecode` — labex, ss64
+- `uuencode` — labex, ss64
+- `uuidgen` — ss64
+- `uulog` — labex
+- `uuname` — labex
+- `v` — ss64
+- `vdir` — ss64
+- `vgs` — rocky
+- `vim` — 101, fcc, gfg, rocky
+- `vimtutor` — rocky
+- `vipw` — nikoo
+- `visudo` — nikoo
+- `vlock` — labex
+- `vnstat` — gfg, labex
+- `whois` — 101, labex
+- `wl-copy` — ss64
+- `wl-paste` — ss64
+- `xdg-open` — gfg, labex, ss64
+- `xeyes` — 101
+- `xfs_growfs` — 101
+- `xxd` — ss64
+- `ytalk` — labex
+- `yumdownloader` — rocky
+- `zdiff` — gfg, labex
+- `zdump` — labex
+- `zgrep` — gfg, labex
+- `zless` — labex
+- `zstd` — rocky
+- `zypper` — labex
