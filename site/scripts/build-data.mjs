@@ -157,6 +157,11 @@ const NEW_COMMAND_CATEGORIES = {
     "whatis", "tldr", "minicom", "mysqldump", "mysqlshow", "printcap", "ram",
     "tabs", "wl-copy", "wl-paste", "docker-compose",
   ],
+  云原生: [
+    "kind", "minikube", "k9s", "kustomize", "helmfile", "argocd", "skopeo",
+    "buildah", "nerdctl", "crane", "dive", "lazydocker", "terraform",
+    "ansible-playbook", "vagrant", "colima", "distrobox",
+  ],
   用户权限: ["adduser", "deluser", "newgrp", "pinky", "rwho", "vipw", "visudo"],
   软件包: [
     "apt", "apt-cache", "emerge", "flatpak", "repoquery", "snap",
