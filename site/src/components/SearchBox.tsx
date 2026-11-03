@@ -3,6 +3,7 @@ import { Search, SearchX, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import { matchIndices, searchCommands } from "../lib/search";
+import { commandPath } from "../lib/commands";
 import { Highlight } from "./Highlight";
 
 function matchFor(
@@ -83,7 +84,7 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
       event.preventDefault();
       setOpen(false);
       onSelect?.();
-      window.location.assign(`/c/${encodeURIComponent(result.item.name)}`);
+      window.location.assign(commandPath(result.item));
       return;
     }
 
@@ -182,7 +183,7 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
                   return (
                     <li key={command.name} role="option" aria-selected={index === activeIndex} id={`${listboxId}-option-${index}`}>
                       <a
-                        href={`/c/${encodeURIComponent(command.name)}`}
+                        href={commandPath(command)}
                         onMouseEnter={() => setActiveIndex(index)}
                         onClick={() => {
                           setOpen(false);

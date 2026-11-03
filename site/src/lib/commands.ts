@@ -15,6 +15,29 @@ export type Category =
   | "Shell内建"
   | "其他";
 
+export const CATEGORY_SLUGS: Record<Category, string> = {
+  文件管理: "file-management",
+  文本处理: "text-processing",
+  网络: "network",
+  系统管理: "system-admin",
+  开发工具: "dev-tools",
+  云原生: "cloud-native",
+  压缩备份: "archive",
+  用户权限: "user-perms",
+  软件包: "packages",
+  编辑器: "editors",
+  Shell内建: "shell-builtins",
+  其他: "misc",
+};
+
+export function categorySlug(category: Category): string {
+  return CATEGORY_SLUGS[category];
+}
+
+export function commandPath(command: Pick<CommandEntry, "name" | "category">): string {
+  return `/${categorySlug(command.category)}/${encodeURIComponent(command.name)}`;
+}
+
 export interface CommandEntry {
   name: string;
   description: string;
@@ -70,10 +93,10 @@ export const hotCommands: CommandEntry[] = HOT_COMMANDS.flatMap((name) => {
   return [];
 });
 
-const HOT_COMMAND_ALIASES = new Map<string, string>([["vim", "/c/vi"]]);
+const HOT_COMMAND_ALIASES = new Map<string, string>([["vim", "/editors/vi"]]);
 
 export function hotCommandPath(command: CommandEntry) {
-  return HOT_COMMAND_ALIASES.get(command.name) ?? `/c/${encodeURIComponent(command.name)}`;
+  return HOT_COMMAND_ALIASES.get(command.name) ?? commandPath(command);
 }
 
 export function relatedCommands(command: CommandEntry, limit = 6) {

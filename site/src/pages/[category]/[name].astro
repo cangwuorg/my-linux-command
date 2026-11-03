@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { CopyButton } from "../../components/CopyButton";
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
-import { commandByName, relatedCommands } from "../../lib/commands";
+import { commandByName, relatedCommands, commandPath, categorySlug } from "../../lib/commands";
 import { stripCommandPreamble } from "../../lib/markdown";
 import contents from "../../data/command-content.json";
 
@@ -12,7 +12,9 @@ const processorPromise = createMarkdownProcessor({
 });
 
 export function getStaticPaths() {
-  return Array.from(commandByName.keys()).map((name) => ({ params: { name } }));
+  return Array.from(commandByName.entries()).map(([name, command]) => ({
+    params: { category: categorySlug(command.category), name },
+  }));
 }
 
 const { name } = Astro.params;
@@ -121,7 +123,7 @@ const related = command ? relatedCommands(command) : [];
               {related.map((relatedCommand) => (
                 <a
                   key={relatedCommand.name}
-                  href={`/c/${encodeURIComponent(relatedCommand.name)}`}
+                  href={commandPath(relatedCommand)}
                   class="group flex min-h-11 flex-col justify-center rounded-md border border-border bg-card px-3 py-2.5 transition-colors duration-150 hover:border-primary/40 hover:bg-accent/40"
                 >
                   <span class="font-mono text-sm font-medium">{relatedCommand.name}</span>
