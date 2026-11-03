@@ -1,6 +1,5 @@
 import { Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
-import { commands } from "../lib/commands";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
@@ -25,9 +24,6 @@ export function SiteHeader() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <span className="hidden text-xs text-muted-foreground sm:inline">
-            {commands.length} 条命令
-          </span>
           <ThemeToggle />
         </div>
       </div>
