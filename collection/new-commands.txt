@@ -238,3 +238,4 @@ zgrep
 zless
 zstd
 zypper
+docker-compose

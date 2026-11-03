@@ -242,3 +242,4 @@
 - `zless` — labex
 - `zstd` — rocky
 - `zypper` — labex
+- `docker-compose` — 手工补充（容器编排，上游和 8 来源均缺）
