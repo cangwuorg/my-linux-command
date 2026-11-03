@@ -3,7 +3,7 @@
 最全的 Linux 命令中文速查手册 —— 以 [jaywcjlove/linux-command](https://github.com/jaywcjlove/linux-command) 为基础，融合 8 个权威来源扩展而成。
 
 - 895 个命令文档，全部中文
-- 12 个分类，支持模糊搜索（Fuse.js）
+- 12 个分类，中文全文检索：构建期生成正文索引，二元分词 + IDF + 意图词表，英文命令名用 Fuse.js 做拼写容错
 - Astro 静态站：每个命令一个真实 HTML 页面，可直接被搜索引擎收录
 
 ## 来源
@@ -26,11 +26,10 @@ the-linux-command/
 │   ├── missing-high-demand.md        # 补充进度（已完成）
 │   └── src-*.md                      # 8 个来源的原始抓取清单
 ├── docs/
-│   ├── deploy-edgeone-makers.md      # 部署到 EdgeOne Makers
 │   └── README-upstream.md            # 上游 README
 └── site/                # Astro 站点
     ├── scripts/build-data.mjs        # 解析 commands/*.md 生成数据
-    ├── src/pages/                    # 首页、/c/[name] 详情页、404
+    ├── src/pages/                    # 首页、分类页、/[category]/[name] 详情页、404
     ├── src/components/               # 搜索框、分类浏览、悬浮按钮等
     └── edgeone.json                  # EdgeOne Makers 构建配置
 ```
@@ -57,7 +56,7 @@ the-linux-command/
 ## 本地运行
 
 ```bash
-cd site
+cd site   # 需要 Node 22.18+（脚本直接 import .ts）
 npm ci
 npm run dev        # http://localhost:4321
 ```
@@ -65,8 +64,24 @@ npm run dev        # http://localhost:4321
 构建与预览：
 
 ```bash
-npm run build      # 输出到 site/dist，约 882 个页面
+npm run build      # 输出到 site/dist，909 个页面
 npm run preview
+```
+
+## 搜索
+
+搜索完全在浏览器里完成，不依赖后端：
+
+- 构建时 `scripts/build-data.mjs` 把每篇文档的正文抽成纯文本，写入 `public/search-index.json`（约 890 KB，首次搜索时才加载）。
+- 查询时中文按二元组切分，标题、描述、正文分别加权，并用 IDF 压低「查看」「文件」这类高频词的权重。
+- 另有一张轻量意图词表，把「查看端口」「结束进程」「解压」「用 compose 启动」这类口语映射到 `ss`、`kill`、`tar`、`docker` 等命令。
+- 纯英文查询会补一轮 Fuse.js 模糊匹配，所以 `sshh` 也能找到 `ssh`。
+
+改完搜索逻辑后可以跑评测集（134 条新手 / 运维 / Docker 自然语言用例）：
+
+```bash
+cd site   # 需要 Node 22.18+（脚本直接 import .ts）
+npm run eval:search
 ```
 
 ## 部署
@@ -88,7 +103,7 @@ npm run preview
    | Node 版本 | `22.11.0` |
 
 3. **把生产分支改为 `master`**：平台默认 `main`，本仓库没有 `main`，不改的话 push 不会触发生产部署。
-4. 点击部署，日志出现 `897 page(s) built` 即成功，平台会给出 `*.edgeone.app` 域名。之后每次 push 到 `master` 自动重新部署。
+4. 点击部署，日志出现 `909 page(s) built` 即成功，平台会给出 `*.edgeone.app` 域名。之后每次 push 到 `master` 自动重新部署。
 
 自定义域名：控制台 → 项目 → 域名管理。加速区域选「中国大陆」需域名已完成 ICP 备案；选「全球（不含中国大陆）」免备案。按提示到 DNS 服务商添加 CNAME 记录。
 
@@ -97,7 +112,7 @@ npm run preview
 ```bash
 npm install -g edgeone
 edgeone login            # 选 Global，浏览器完成登录；edgeone whoami 确认账号
-cd site
+cd site   # 需要 Node 22.18+（脚本直接 import .ts）
 edgeone makers deploy -n the-linux-command            # 自动构建并上传
 edgeone makers deploy -n the-linux-command -e preview  # 预览环境
 ```

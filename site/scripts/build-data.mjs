@@ -7,6 +7,7 @@ const repoRoot = path.resolve(siteDir, "..");
 const commandsDir = path.join(repoRoot, "commands");
 const dataDir = path.join(siteDir, "src", "data");
 const contentPath = path.join(dataDir, "command-content.json");
+const searchIndexPath = path.join(siteDir, "public", "search-index.json");
 
 const categories = JSON.parse(
   fs.readFileSync(path.join(dataDir, "categories.json"), "utf8"),
@@ -249,6 +250,22 @@ function cleanDescription(markdown) {
     .trim();
 }
 
+// 供搜索使用的纯文本：去掉代码块与 Markdown 标记，限制长度控制加载体积。
+function plainText(markdown) {
+  return markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+    .replace(/^\s{0,3}>\s*/gm, "")
+    .replace(/^\s{0,3}(?:[-*+]|\d+\.)\s+/gm, "")
+    .replace(/!\[[^\]]*]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[|*_`]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 1200);
+}
+
 function parseDocument(source) {
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   const separatorIndex = lines.findIndex((line) => /^=+\s*$/.test(line.trim()));
@@ -281,6 +298,7 @@ fs.mkdirSync(dataDir, { recursive: true });
 
 const commands = [];
 const contents = {};
+const searchContents = {};
 const warnings = [];
 
 for (const file of files) {
@@ -294,6 +312,7 @@ for (const file of files) {
     category: inferCategory(name, description),
   });
   contents[name] = source;
+  searchContents[name] = plainText(source);
 }
 
 commands.sort((a, b) => a.name.localeCompare(b.name, "en"));
@@ -301,6 +320,8 @@ commands.sort((a, b) => a.name.localeCompare(b.name, "en"));
 const outputPath = path.join(dataDir, "commands.json");
 fs.writeFileSync(outputPath, `${JSON.stringify(commands, null, 2)}\n`);
 fs.writeFileSync(contentPath, JSON.stringify(contents));
+fs.mkdirSync(path.dirname(searchIndexPath), { recursive: true });
+fs.writeFileSync(searchIndexPath, JSON.stringify(searchContents));
 
 const counts = new Map(categories.map((category) => [category, 0]));
 for (const command of commands) {
@@ -310,6 +331,11 @@ for (const command of commands) {
 console.log(`已生成 ${commands.length} 条命令`);
 console.log(`索引：${path.relative(siteDir, outputPath)}`);
 console.log(`文档：${path.relative(siteDir, contentPath)}`);
+console.log(
+  `搜索索引：${path.relative(siteDir, searchIndexPath)}（${(
+    fs.statSync(searchIndexPath).size / 1024
+  ).toFixed(0)} KB）`,
+);
 console.log(
   categories.map((category) => `${category} ${counts.get(category)}`).join(" · "),
 );

@@ -4,3 +4,4 @@ src/data/commands.json
 src/data/command-content.json
 .DS_Store
 .astro
+public/search-index.json

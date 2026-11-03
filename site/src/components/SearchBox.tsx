@@ -1,13 +1,16 @@
-import type { FuseResultMatch } from "fuse.js";
 import { Search, SearchX, X } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
-import { matchIndices, searchCommands } from "../lib/search";
+import {
+  searchCommands,
+  type CommandSearchResult,
+  type MatchRange,
+} from "../lib/search";
 import { commandPath } from "../lib/commands";
 import { Highlight } from "./Highlight";
 
 function matchFor(
-  matches: readonly FuseResultMatch[] | undefined,
+  matches: MatchRange[] | undefined,
   key: "name" | "description",
 ) {
   return matches?.find((match) => match.key === key)?.indices;
@@ -22,8 +25,36 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const debouncedQuery = useDebouncedValue(query, 200);
   const trimmedQuery = debouncedQuery.trim();
-  const results = useMemo(() => searchCommands(debouncedQuery), [debouncedQuery]);
-  const searching = query !== debouncedQuery;
+  const [results, setResults] = useState<CommandSearchResult[]>([]);
+  const [pending, setPending] = useState(false);
+  const searching = query !== debouncedQuery || pending;
+
+  useEffect(() => {
+    const normalized = debouncedQuery.trim();
+    if (!normalized) {
+      setResults([]);
+      setPending(false);
+      return;
+    }
+
+    let cancelled = false;
+    setPending(true);
+    searchCommands(normalized)
+      .then((next) => {
+        if (cancelled) return;
+        setResults(next);
+        setPending(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setResults([]);
+        setPending(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [debouncedQuery]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -201,11 +232,7 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
                             <span className="break-all font-mono text-sm font-semibold">
                               <Highlight
                                 text={command.name}
-                                indices={matchIndices(
-                                  command.name,
-                                  trimmedQuery,
-                                  matchFor(result.matches, "name"),
-                                )}
+                                indices={matchFor(result.matches, "name")}
                               />
                             </span>
                             <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] leading-4 text-muted-foreground">
@@ -215,11 +242,7 @@ export function SearchBox({ onSelect }: { onSelect?: () => void }) {
                           <span className="mt-0.5 line-clamp-1 block text-xs leading-5 text-muted-foreground">
                             <Highlight
                               text={command.description}
-                              indices={matchIndices(
-                                command.description,
-                                trimmedQuery,
-                                matchFor(result.matches, "description"),
-                              )}
+                              indices={matchFor(result.matches, "description")}
                             />
                           </span>
                         </span>
