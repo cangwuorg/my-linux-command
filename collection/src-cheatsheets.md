@@ -1,4 +1,6 @@
-## nikoo-cheatsheet
+## nikoo-cheatsheet（Nikoo Linux 命令速查表）
+
+来源：https://github.com/Nikoo-Asadnejad/Linux-Commands-Cheat-Sheet
 pwd
 ls
 cd
@@ -185,7 +187,9 @@ efivar
 mokutil
 nano
 
-## geeksforgeeks-cheatsheet
+## geeksforgeeks-cheatsheet（GeeksforGeeks Linux 命令速查表）
+
+来源：https://www.geeksforgeeks.org/linux-unix/linux-commands-cheat-sheet/
 access
 basename
 cat

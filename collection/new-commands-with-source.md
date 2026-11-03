@@ -2,6 +2,16 @@
 
 共 240 个新命令（已剔除 shell 语法关键字）。格式：`命令名` — 来源
 
+来源缩写对照：
+- `101` — 101-linux-commands（bobbyiliev/101-linux-commands）
+- `gfg` — GeeksforGeeks Linux Commands Cheat Sheet
+- `labex` — LabEx Linux Commands
+- `nikoo` — Nikoo Linux Commands Cheat-Sheet
+- `rocky` — RockyLinux Admin Guide
+- `ss64` — SS64 Bash Reference（ss64.com/bash）
+- `fcc` — freeCodeCamp Linux Commands Handbook
+- `iastate` — Iowa State University Linux Guide
+
 - `access` — gfg, labex
 - `accton` — gfg, labex
 - `aclocal` — gfg, labex

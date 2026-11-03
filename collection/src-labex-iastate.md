@@ -1,5 +1,8 @@
-# Linux command names: labex + iastate-guide
-## labex
+# Linux 命令名清单：labex + iastate-guide
+
+## labex（LabEx Linux 命令）
+
+来源：https://linux-commands.labex.io/
 access
 accton
 aclocal
@@ -492,7 +495,9 @@ zipinfo
 zless
 zypper
 
-## iastate-guide
+## iastate-guide（Iowa State University Linux 指南）
+
+来源：https://research.it.iastate.edu/guides-linux-basic-commands-and-concepts
 bash
 pwd
 cd

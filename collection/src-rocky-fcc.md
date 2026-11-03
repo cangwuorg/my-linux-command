@@ -1,9 +1,9 @@
-# Linux command names extracted from two sources
+# 来自两个来源的 Linux 命令名清单
 
-## rockylinux-admin-guide
+## rockylinux-admin-guide（RockyLinux 管理指南）
 
-Source: RockyLinux 10 admin guide, chapters 01-10
-(https://docs.rockylinux.org/10/books/admin_guide/01-presentation/ through 10-boot/)
+来源：RockyLinux 10 官方管理指南，第 01–10 章
+(https://docs.rockylinux.org/10/books/admin_guide/01-presentation/ 至 10-boot/)
 
 adduser
 alias
@@ -149,9 +149,9 @@ yum
 yumdownloader
 zstd
 
-## freecodecamp-handbook
+## freecodecamp-handbook（freeCodeCamp 手册）
 
-Source: The Linux Commands Handbook, freeCodeCamp
+来源：The Linux Commands Handbook, freeCodeCamp
 (https://www.freecodecamp.org/news/the-linux-commands-handbook/)
 
 alias
