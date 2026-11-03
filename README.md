@@ -7,7 +7,8 @@
 | 来源 | 说明 |
 |---|---|
 | 上游基础 | jaywcjlove/linux-command（621 个中文命令文档） |
-| 新增扩展 | RockyLinux Admin Guide、freeCodeCamp Handbook、101-linux-commands、ss64.com/bash、Nikoo Cheat-Sheet、GeeksforGeeks、labex、Iowa State Guide |
+| 新增扩展 | 239 个补充命令文档（来自 RockyLinux Admin Guide、freeCodeCamp Handbook、101-linux-commands、ss64.com/bash、Nikoo Cheat-Sheet、GeeksforGeeks、labex、Iowa State Guide 的命令清单 + VPS/云原生高频命令） |
+| 合计 | 862 个命令文档 |
 
 ## 目录结构
 

@@ -120,6 +120,67 @@ const CATEGORY_NAMES = {
   ],
 };
 
+// 补充命令的分类（2026-11 新增的 239 篇文档）
+const NEW_COMMAND_CATEGORIES = {
+  文件管理: [
+    "access", "cfdisk", "ddrescue", "ddrescuelog", "dir", "dosfsck",
+    "dumpe2fs", "fdformat", "fsck.ext2", "fsck.minix", "gparted", "link",
+    "mc", "mkdosfs", "mkfifo", "mkfile", "mkfs.ext2", "mkfs.minix",
+    "mkfs.msdos", "mkfs.xfs", "readlink", "sfdisk", "symlinks", "vdir",
+    "mattrib", "mbadblocks", "mcd", "mcopy", "mdel", "mdeltree", "mdir",
+    "mdu", "mformat", "mlabel", "mmd", "mmount", "mmove", "mmv",
+    "mpartition", "mrd", "mread", "mren", "mshowfat", "mtoolstest", "mzip",
+  ],
+  文本处理: [
+    "aspell", "banner", "base32", "colcrt", "gawk", "gs", "import",
+    "mandoc", "most", "sdiff", "tsort", "uuencode", "uudecode", "xxd",
+  ],
+  网络: [
+    "dip", "exim", "httpd", "iptraf-ng", "iw", "iwconfig", "mailx", "mutt",
+    "newaliases", "nft", "nload", "postfix", "pppstats", "rdate", "sntp",
+    "ssmtp", "uulog", "uuname", "vnstat", "whois", "ytalk",
+  ],
+  系统管理: [
+    "acpi", "acpid", "apmd", "atd", "chvt", "cron", "cupsd", "disable",
+    "dracut", "efibootmgr", "efivar", "fbset", "fc-cache", "fc-list",
+    "faillog", "getty", "agetty", "mingetty", "glances", "grub-editenv",
+    "grub-install", "grub-mkconfig", "grub-reboot", "grub-set-default",
+    "grub2-install", "grub2-mkpasswd-pbkdf2", "grub2-set-password",
+    "grub2-setpassword", "grubby", "ionice", "klist", "loadkeys", "locale",
+    "localectl", "lpd", "lprint", "lprintd", "lprintq", "lshw", "lvs",
+    "mdadm", "mkinitcpio", "mokutil", "notify-send", "pm-hibernate",
+    "pm-suspend", "pm-suspend-hybrid", "procinfo", "psnice", "reset",
+    "setconsole", "setleds", "setserial", "showkey", "sl", "spd-say",
+    "swatch", "systemd-resolve", "timeout", "update-grub", "update-initramfs",
+    "update-rc.d", "uuidgen", "vgs", "vlock", "wg", "xfs_growfs",
+    "xeyes", "zdump", "cmatrix", "lndir", "amixer", "aumix", "info", "man",
+    "whatis", "tldr", "minicom", "mysqldump", "mysqlshow", "printcap", "ram",
+    "tabs", "wl-copy", "wl-paste", "docker-compose",
+  ],
+  用户权限: ["adduser", "deluser", "newgrp", "pinky", "rwho", "vipw", "visudo"],
+  软件包: [
+    "apt", "apt-cache", "emerge", "flatpak", "repoquery", "snap",
+    "yumdownloader", "zypper",
+  ],
+  压缩备份: [
+    "lzip", "lzma", "lzop", "pax", "rar", "rmt", "unshar", "zdiff",
+    "zgrep", "zless", "zstd",
+  ],
+  编辑器: ["vim", "vimtutor"],
+  Shell内建: ["bash", "printenv", "readarray"],
+  开发工具: [
+    "aclocal", "addr2line", "ansible", "as", "autoconf", "autoheader",
+    "automake", "autoreconf", "autoupdate", "bison", "cc", "cmake", "cpp",
+    "cscope", "ctags", "cvs", "expect", "g++", "gcc", "gcov", "gdb", "git",
+    "make", "perl", "php", "protoize", "python", "ranlib", "svn",
+  ],
+};
+
+for (const [category, names] of Object.entries(NEW_COMMAND_CATEGORIES)) {
+  if (!CATEGORY_NAMES[category]) CATEGORY_NAMES[category] = [];
+  CATEGORY_NAMES[category].push(...names);
+}
+
 const exactCategory = new Map();
 for (const category of categories) {
   for (const name of CATEGORY_NAMES[category] ?? []) {
