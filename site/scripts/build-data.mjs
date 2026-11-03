@@ -126,7 +126,7 @@ const NEW_COMMAND_CATEGORIES = {
     "access", "cfdisk", "ddrescue", "ddrescuelog", "dir", "dosfsck",
     "dumpe2fs", "fdformat", "fsck.ext2", "fsck.minix", "gparted", "link",
     "mc", "mkdosfs", "mkfifo", "mkfile", "mkfs.ext2", "mkfs.minix",
-    "mkfs.msdos", "mkfs.xfs", "readlink", "sfdisk", "symlinks", "vdir",
+    "mkfs.msdos", "mkfs.xfs", "readlink", "sfdisk", "symlinks", "vdir", "everything",
     "mattrib", "mbadblocks", "mcd", "mcopy", "mdel", "mdeltree", "mdir",
     "mdu", "mformat", "mlabel", "mmd", "mmount", "mmove", "mmv",
     "mpartition", "mrd", "mread", "mren", "mshowfat", "mtoolstest", "mzip",

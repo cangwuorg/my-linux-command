@@ -1,4 +1,4 @@
-import { ArrowRight, Terminal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { CategoryBrowser, type CategorySelection } from "../components/CategoryBrowser";
 import { CommandCard } from "../components/CommandCard";
@@ -32,10 +32,6 @@ export function HomePage() {
         <div className="hero-grid absolute inset-0 -z-10" aria-hidden="true" />
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pb-16 sm:pt-20">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground shadow-sm">
-              <Terminal size={13} className="text-primary" aria-hidden="true" />
-              {commands.length} 条命令 · 中文速查 · 离线可用
-            </div>
             <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
               Linux 命令，
               <span className="text-primary">一搜即达</span>
