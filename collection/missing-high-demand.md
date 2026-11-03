@@ -7,6 +7,7 @@
 - netplan — Ubuntu 声明式网络配置
 - resolvectl — systemd-resolved DNS 管理
 - wg — WireGuard VPN
+- `collection/new-commands.txt` 中 237 条命令文档已全部补齐（2026-11-03），项目文档总数 862。
 
 待补充（容器/云原生/开发工具链）：
 - docker compose（V2 插件形式，与 docker-compose 同用法）
