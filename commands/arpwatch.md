@@ -5,7 +5,7 @@ arpwatch
 
 ## 补充说明
 
-**arpwatch命令** 用来监听网络上arp的记录。
+**arpwatch** 命令 用来监听网络上arp的记录。
 
 ###  语法
 

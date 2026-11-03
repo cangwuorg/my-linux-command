@@ -5,7 +5,7 @@ iptables-save
 
 ## 补充说明
 
-**iptables-save命令** 用于将linux内核中的iptables表导出到标准输出设备商，通常，使用shell中I/O重定向功能将其输出保存到指定文件中。
+**iptables-save** 命令 用于将linux内核中的iptables表导出到标准输出设备商，通常，使用shell中I/O重定向功能将其输出保存到指定文件中。
 
 ###  语法
 

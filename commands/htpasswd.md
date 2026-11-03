@@ -5,7 +5,7 @@ apache服务器创建密码认证文件
 
 ## 补充说明
 
-**htpasswd命令** 是Apache的Web服务器内置工具，用于创建和更新储存用户名、域和用户基本认证的密码文件。
+**htpasswd** 命令 是Apache的Web服务器内置工具，用于创建和更新储存用户名、域和用户基本认证的密码文件。
 
 ###  语法
 
@@ -31,7 +31,7 @@ apache服务器创建密码认证文件
 
 ###  实例
 
- **利用htpasswd命令添加用户** 
+ **利用htpasswd 命令添加用户** 
 
 ```shell
 htpasswd -bc .passwd www.jsdig.com php
@@ -55,13 +55,13 @@ htpasswd -nb Jack 123456
 
 不更新.passwd文件，只在屏幕上输出用户名和经过加密后的密码。
 
- **利用htpasswd命令删除用户名和密码** 
+ **利用htpasswd 命令删除用户名和密码** 
 
 ```shell
 htpasswd -D .passwd Jack
 ```
 
- **利用htpasswd命令修改密码** 
+ **利用htpasswd 命令修改密码** 
 
 ```shell
 htpasswd -D .passwd Jack

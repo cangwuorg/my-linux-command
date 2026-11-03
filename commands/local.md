@@ -18,7 +18,7 @@ local [-aAfFgilnrtux] [-p] [name[=value] ...]
 ## 选项
 
 ```shell
-local命令的选项与declare命令的相同，请参考declare命令的选项。
+local 命令的选项与declare 命令的相同，请参考declare 命令的选项。
 ```
 
 ## 参数
@@ -34,7 +34,7 @@ value（可选）：变量的值。
 ## 例子
 
 ```shell
-相关例子请参考declare命令
+相关例子请参考declare 命令
 ```
 
 ## 错误用法

@@ -5,7 +5,7 @@ indent
 
 ## 补充说明
 
-**indent命令** 可辨识C的原始代码文件，并加以格式化，以方便程序员阅读、修改等操作。
+**indent** 命令 可辨识C的原始代码文件，并加以格式化，以方便程序员阅读、修改等操作。
 
 ###  语法
 
@@ -75,7 +75,7 @@ indent（选项)(源文件)(-o 目标文件)
 
 ###  实例
 
-使用indent命令将C语言源文件"test.c"中所有的sizeof后面添加一个空格，输入如下命令：
+使用indent 命令将C语言源文件"test.c"中所有的sizeof后面添加一个空格，输入如下命令：
 
 ```shell
 indent -bs /home/rootlocal/桌面/test.c

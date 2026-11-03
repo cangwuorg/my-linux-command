@@ -5,7 +5,7 @@ ftp
 
 ## 补充说明
 
-**ftp命令** 用来设置文件系统相关功能。ftp服务器在网上较为常见，Linux ftp命令的功能是用命令的方式来控制在本地机和远程机之间传送文件，这里详细介绍Linux ftp命令的一些经常使用的命令，相信掌握了这些使用Linux进行ftp操作将会非常容易。
+**ftp** 命令 用来设置文件系统相关功能。ftp服务器在网上较为常见，Linux ftp 命令的功能是用命令的方式来控制在本地机和远程机之间传送文件，这里详细介绍Linux ftp 命令的一些经常使用的命令，相信掌握了这些使用Linux进行ftp操作将会非常容易。
 
 ###  语法 
 
@@ -34,11 +34,11 @@ ftp> ascii  # 设定以ASCII方式传送文件(缺省值)
 ftp> bell   # 每完成一次文件传送,报警提示. 
 ftp> binary # 设定以二进制方式传送文件. 
 ftp> bye    # 终止主机FTP进程,并退出FTP管理方式. 
-ftp> case   # 当为ON时,用MGET命令拷贝的文件名到本地机器中,全部转换为小写字母. 
+ftp> case   # 当为ON时,用MGET 命令拷贝的文件名到本地机器中,全部转换为小写字母. 
 ftp> cd     # 同UNIX的CD命令. 
 ftp> cdup   # 返回上一级目录. 
 ftp> chmod  # 改变远端主机的文件权限. 
-ftp> close  # 终止远端的FTP进程,返回到FTP命令状态, 所有的宏定义都被删除. 
+ftp> close  # 终止远端的FTP进程,返回到FTP 命令状态, 所有的宏定义都被删除. 
 ftp> delete # 删除远端主机中的文件. 
 ftp> dir [remote-directory] [local-file] # 列出当前远端主机目录中的文件.如果有本地文件,就将结果写至本地文件. 
 ftp> get [remote-file] [local-file] # 从远端主机中传送至本地主机中. 

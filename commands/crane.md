@@ -5,7 +5,7 @@ Google 开源的容器镜像管理与迁移工具
 
 ## 补充说明
 
-**crane命令** 是 Google 开源项目 go-containerregistry 提供的容器镜像命令行工具，用于高效地复制、列举、打标签和管理远程镜像仓库（registry）中的镜像元数据。它直接与 registry 的 HTTP API 交互，速度快且无需本地 Docker daemon，是镜像仓库之间迁移的利器。
+**crane** 命令 是 Google 开源项目 go-containerregistry 提供的容器镜像命令行工具，用于高效地复制、列举、打标签和管理远程镜像仓库（registry）中的镜像元数据。它直接与 registry 的 HTTP API 交互，速度快且无需本地 Docker daemon，是镜像仓库之间迁移的利器。
 
 crane 支持 `crane copy`（跨仓库批量复制镜像）、`crane ls`（列出仓库中的标签）、`crane tag`（为镜像补打标签）、`crane digest`（获取镜像 digest）、`crane export`（导出镜像文件系统）等常用操作。它使用远程镜像的 manifest 和 config 进行复制，支持自动重试与并发，比 pull 再 push 的方式效率更高。
 

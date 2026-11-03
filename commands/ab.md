@@ -20,7 +20,7 @@ yum install httpd-tools
 
 ## 补充说明
 
-**ab命令** 是一个测试你 Apache http 服务器的工具，你可以通过这个工具，指定一个单位时间内向 apache 发出的请求数量来看看你的 Apache 和机器配合的性能如何。
+**ab** 命令 是一个测试你 Apache http 服务器的工具，你可以通过这个工具，指定一个单位时间内向 apache 发出的请求数量来看看你的 Apache 和机器配合的性能如何。
 
 ### 语法
 

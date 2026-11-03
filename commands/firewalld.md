@@ -5,7 +5,7 @@ firewalld
 
 ## 补充说明
 
-**firewalld命令** 是CentOS/RHEL 7+系统中的动态防火墙管理器，提供对iptables内核模块的封装，支持网络/防火墙区域(zone)的概念，支持IPv4防火墙设置和IPv6设置。firewalld使用daemon守护进程，支持网络连接的动态管理和防火墙区域的即时生效，无需重启服务。
+**firewalld** 命令 是CentOS/RHEL 7+系统中的动态防火墙管理器，提供对iptables内核模块的封装，支持网络/防火墙区域(zone)的概念，支持IPv4防火墙设置和IPv6设置。firewalld使用daemon守护进程，支持网络连接的动态管理和防火墙区域的即时生效，无需重启服务。
 
 firewalld替代了传统的iptables服务，提供了更灵活、更易用的防火墙管理方式。它使用XML格式的区域和服务定义，支持丰富的规则配置，并且可以在运行时即时修改规则而不会中断现有连接。
 

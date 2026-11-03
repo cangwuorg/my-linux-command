@@ -5,7 +5,7 @@ ethtool
 
 ## 补充说明
 
-ethtool命令用于获取以太网卡的配置信息，或者修改这些配置。这个命令比较复杂，功能特别多。
+ethtool 命令用于获取以太网卡的配置信息，或者修改这些配置。这个命令比较复杂，功能特别多。
 
 ###  语法
 
@@ -47,13 +47,13 @@ ethtool [-s] ethX [speed 10|100|1000] [duplex half|full] [autoneg on|off] [port 
 
 ###  数据来源
 
-Ethtool命令显示的信息来源于网卡驱动层，即TCP/ip协议的链路层。该命令在Linux内核中实现的逻辑层次为：
+Ethtool 命令显示的信息来源于网卡驱动层，即TCP/ip协议的链路层。该命令在Linux内核中实现的逻辑层次为：
 
 最重要的结构体`struct ethtool_ops`，该结构体成员为用于显示或修改以太网卡配置的一系列函数指针，见下表中的第二列。
 
 网卡驱动负责实现（部分）这些函数，并将其封装入`ethtool_ops`结构体，为网络核心层提供统一的调用接口。因此，不同的网卡驱动会给应用层返回不同的信息。`Ethtool命令选项`、`struct ethtool_ops成员函数`、`Ethtool命令显示参数的来源`，三者间的对应关系如下表所示：
 
-| 命令选项  | struct ethtool\_ops成员函数 | Ethtool命令显示参数的来源（以网卡驱动BNX2为例） |
+| 命令选项  | struct ethtool\_ops成员函数 | Ethtool 命令显示参数的来源（以网卡驱动BNX2为例） |
 | ----- | ----- | ----- |
 | 无 -s  | get\_settingsget\_wol get\_msglevel get\_link set\_settings set\_wol set\_msglevel       | 从网卡寄存器中获得网卡速度等信息，可配置。 |
 | -a -A | get\_pauseparam set\_pauseparam | 从网卡寄存器中获得Autonegotiate/RX/TX模块的状态：on oroff，可配置。 |
@@ -69,7 +69,7 @@ Ethtool命令显示的信息来源于网卡驱动层，即TCP/ip协议的链路�
 | -S    | get\_ethtool\_stats  | 显示信息来源于网卡驱动中的结构体变量stats\_blk。（网卡通过DMA方式，将寄存器BNX2\_HC\_STATISTICS \_ADDR\_L和BNX2\_HC\_STATISTICS\_ADDR\_H中的数据实时地读取到结构体变量struct statistics\_block \*stats\_blk中。） —显示的数据都是从网卡寄存器中统计得到的，各项的含义需查询网卡（芯片）手册。 |
 
 
-由上可见，ethtool命令用于显示/配置网卡硬件（寄存器）。  
+由上可见，ethtool 命令用于显示/配置网卡硬件（寄存器）。  
 
 ###  实例
 

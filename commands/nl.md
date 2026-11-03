@@ -66,7 +66,7 @@ FILE（可选）：要处理的文件，可以为一或多个。
 ## 例子
 
 ```shell
-nl_logicalpage.txt：该文件用于说明nl命令处理逻辑页，内容如下：
+nl_logicalpage.txt：该文件用于说明nl 命令处理逻辑页，内容如下：
 \:\:\:
 header_1
 \:\:
@@ -126,7 +126,7 @@ footer_2
 ```
 
 ```shell
-nl_normal.txt：该文件用于说明nl命令处理普通文件，内容如下：
+nl_normal.txt：该文件用于说明nl 命令处理普通文件，内容如下：
 ZhuangZhu-74
 2019-11-21
 127.0.0.1

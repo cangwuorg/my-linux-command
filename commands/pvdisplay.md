@@ -5,7 +5,7 @@ pvdisplay
 
 ## 补充说明
 
-**pvdisplay命令** 用于显示物理卷的属性。pvdisplay命令显示的物理卷信息包括：物理卷名称、所属的卷组、物理卷大小、PE大小、总PE数、可用PE数、已分配的PE数和UUID。
+**pvdisplay** 命令 用于显示物理卷的属性。pvdisplay 命令显示的物理卷信息包括：物理卷名称、所属的卷组、物理卷大小、PE大小、总PE数、可用PE数、已分配的PE数和UUID。
 
 ###  语法
 
@@ -26,7 +26,7 @@ pvdisplay(选项)(参数)
 
 ###  实例
 
-使用pvdisplay命令显示指定的物理卷的基本信息。在命令行中输入下面的命令：
+使用pvdisplay 命令显示指定的物理卷的基本信息。在命令行中输入下面的命令：
 
 ```shell
 [root@localhost ~]# pvdisplay /dev/sdb1    #显示物理卷基本信息

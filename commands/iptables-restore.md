@@ -5,7 +5,7 @@ iptables-restore
 
 ## 补充说明
 
-**iptables-restore命令** 用来还原iptables-save命令所备份的iptables配置。
+**iptables-restore** 命令 用来还原iptables-save 命令所备份的iptables配置。
 
 ###  语法
 
@@ -26,7 +26,7 @@ iptables-restore(选项)
 iptables-restore < iptables.bak
 ```
 
-iptables.bak是iptables-save命令所备份的文件。
+iptables.bak是iptables-save 命令所备份的文件。
 
 
 

@@ -5,7 +5,7 @@ Kubernetes包管理器
 
 ## 补充说明
 
-**helm命令** 是Kubernetes的包管理工具，类似于Ubuntu的apt、CentOS的yum或macOS的homebrew。Helm使用Charts来定义、安装和升级复杂的Kubernetes应用程序。
+**helm** 命令 是Kubernetes的包管理工具，类似于Ubuntu的apt、CentOS的yum或macOS的homebrew。Helm使用Charts来定义、安装和升级复杂的Kubernetes应用程序。
 
 Chart是Helm打包格式的集合，包含运行一个应用所需要的镜像、依赖关系、资源定义等。使用Helm的最大好处是可以使用别人开发的Chart，而不用自己去配置和部署复杂的应用。
 

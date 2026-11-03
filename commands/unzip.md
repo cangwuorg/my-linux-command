@@ -1,11 +1,11 @@
 unzip
 ===
 
-用于解压缩由zip命令压缩的压缩包
+用于解压缩由zip 命令压缩的压缩包
 
 ## 补充说明
 
-**unzip命令** 用于解压缩由zip命令压缩的“.zip”压缩包。
+**unzip** 命令 用于解压缩由zip 命令压缩的“.zip”压缩包。
 
 ### 语法
 
@@ -54,7 +54,7 @@ unzip(选项)(参数)
 unzip test.zip
 ```
 
-将压缩文件text.zip在指定目录`/tmp`下解压缩，如果已有相同的文件存在，要求unzip命令不覆盖原先的文件。
+将压缩文件text.zip在指定目录`/tmp`下解压缩，如果已有相同的文件存在，要求unzip 命令不覆盖原先的文件。
 
 ```shell
 unzip -n test.zip -d /tmp
@@ -66,7 +66,7 @@ unzip -n test.zip -d /tmp
 unzip -v test.zip
 ```
 
-将压缩文件test.zip在指定目录`/tmp`下解压缩，如果已有相同的文件存在，要求unzip命令覆盖原先的文件。
+将压缩文件test.zip在指定目录`/tmp`下解压缩，如果已有相同的文件存在，要求unzip 命令覆盖原先的文件。
 
 ```shell
 unzip -o test.zip -d tmp/

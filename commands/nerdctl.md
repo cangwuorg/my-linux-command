@@ -5,7 +5,7 @@ containerd 的 Docker 兼容命令行客户端
 
 ## 补充说明
 
-**nerdctl命令** 是 containerd 社区官方提供的容器命令行客户端，目标是兼容 Docker CLI 的使用方式，让熟悉 `docker` 命令的用户可以直接用它操作 containerd 管理的容器。它是 Docker 与 containerd 生态之间的桥梁，常用于不使用 Docker daemon 而直接使用 containerd（如 k8s 运行时为 containerd）的宿主机上。
+**nerdctl** 命令 是 containerd 社区官方提供的容器命令行客户端，目标是兼容 Docker CLI 的使用方式，让熟悉 `docker` 命令的用户可以直接用它操作 containerd 管理的容器。它是 Docker 与 containerd 生态之间的桥梁，常用于不使用 Docker daemon 而直接使用 containerd（如 k8s 运行时为 containerd）的宿主机上。
 
 nerdctl 支持容器的完整生命周期管理：`nerdctl run`、`nerdctl ps`、`nerdctl exec`、`nerdctl logs`、`nerdctl stop` 等，并支持 `nerdctl compose`（实现 Docker Compose 的兼容子命令，无需单独安装 docker-compose 插件）。此外还能管理镜像、网络、卷，并通过 `nerdctl build`（基于 buildkit）构建镜像。
 

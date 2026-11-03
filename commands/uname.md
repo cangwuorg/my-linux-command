@@ -39,7 +39,7 @@ uname [OPTION]...
 ## 例子
 
 ```shell
-# 单独使用uname命令时相当于uname -s
+# 单独使用uname 命令时相当于uname -s
 [root@localhost ~]# uname
 Linux
 ```

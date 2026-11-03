@@ -5,7 +5,7 @@ command
 
 ## 补充说明
 
-**command命令** 调用指定的指令并执行，命令执行时不查询shell函数。command命令只能够执行shell内部的命令。
+**command** 命令 调用指定的指令并执行，命令执行时不查询shell函数。command 命令只能够执行shell内部的命令。
 
 ###  语法
 
@@ -19,7 +19,7 @@ command(参数)
 
 ###  实例
 
-使用command命令调用执行`echo Linux`，输入如下命令：
+使用command 命令调用执行`echo Linux`，输入如下命令：
 
 ```shell
 command echo Linux            #调用执行shell内部指令

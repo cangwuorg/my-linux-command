@@ -5,7 +5,7 @@ install
 
 ## 补充说明
 
-**install命令** 的作用是安装或升级软件或备份数据，它的使用权限是所有用户。install命令和cp命令类似，都可以将文件/目录拷贝到指定的地点。但是，install允许你控制目标文件的属性。install通常用于程序的makefile，使用它来将程序拷贝到目标（安装）目录。
+**install** 命令 的作用是安装或升级软件或备份数据，它的使用权限是所有用户。install 命令和cp 命令类似，都可以将文件/目录拷贝到指定的地点。但是，install允许你控制目标文件的属性。install通常用于程序的makefile，使用它来将程序拷贝到目标（安装）目录。
 
 ###  语法
 
@@ -30,7 +30,7 @@ install [OPTION]... -d DIRECTORY...
 -m，--mode=模式：自行设定权限模式 (像chmod)，而不是rwxr-xr-x。
 -o，--owner=所有者：自行设定所有者 (只适用于超级用户)。
 -p，--preserve-timestamps：以<来源>文件的访问/修改时间作为相应的目的地文件的时间属性。
--s，--strip：用strip命令删除symbol table，只适用于第一及第二种使用格式。
+-s，--strip：用strip 命令删除symbol table，只适用于第一及第二种使用格式。
 -S，--suffix=后缀：自行指定备份文件的<后缀>。
 -v，--verbose：处理每个文件/目录时印出名称。
 --help：显示此帮助信息并离开。

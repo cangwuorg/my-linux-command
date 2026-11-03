@@ -5,7 +5,7 @@ docker-compose
 
 ## 补充说明
 
-**docker-compose命令** 是 Docker Compose 工具的独立二进制入口，用于通过一个 YAML 文件（默认 `docker-compose.yml`）定义多容器应用的服务、网络和卷，然后只用一条命令即可创建并启动全部服务。
+**docker-compose** 命令 是 Docker Compose 工具的独立二进制入口，用于通过一个 YAML 文件（默认 `docker-compose.yml`）定义多容器应用的服务、网络和卷，然后只用一条命令即可创建并启动全部服务。
 
 Docker Compose V2 起，推荐使用 `docker compose`（作为 docker CLI 插件，中间是空格），`docker-compose` 独立二进制（V1）已停止更新。两者命令用法一致。
 

@@ -5,7 +5,7 @@ parted
 
 ## 补充说明
 
-**parted命令** 是由GNU组织开发的一款功能强大的磁盘分区和分区大小调整工具，与fdisk不同，它支持调整分区的大小。作为一种设计用于Linux的工具，它没有构建成处理与fdisk关联的多种分区类型，但是，它可以处理最常见的分区格式，包括：ext2、ext3、fat16、fat32、NTFS、ReiserFS、JFS、XFS、UFS、HFS以及Linux交换分区。
+**parted** 命令 是由GNU组织开发的一款功能强大的磁盘分区和分区大小调整工具，与fdisk不同，它支持调整分区的大小。作为一种设计用于Linux的工具，它没有构建成处理与fdisk关联的多种分区类型，但是，它可以处理最常见的分区格式，包括：ext2、ext3、fat16、fat32、NTFS、ReiserFS、JFS、XFS、UFS、HFS以及Linux交换分区。
 
 ###  语法
 
@@ -25,7 +25,7 @@ parted(选项)(参数)
 ###  参数
 
 *   设备：指定要分区的硬盘所对应的设备文件；
-*   命令：要执行的parted命令。
+*   命令：要执行的parted 命令。
 
 ###  实例
 

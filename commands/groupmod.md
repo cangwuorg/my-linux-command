@@ -5,7 +5,7 @@ groupmod
 
 ## 补充说明
 
-**groupmod命令** 通过修改组数据库（ /etc/group 与 /etc/gshadow ）的相应条目来更改指定组的定义，例如GID，组成员，组名称，组密码等。
+**groupmod** 命令 通过修改组数据库（ /etc/group 与 /etc/gshadow ）的相应条目来更改指定组的定义，例如GID，组成员，组名称，组密码等。
 
 ###  语法
 

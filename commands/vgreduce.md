@@ -5,7 +5,7 @@ vgreduce
 
 ## 补充说明
 
-**vgreduce命令** 通过删除LVM卷组中的物理卷来减少卷组容量。不能删除LVM卷组中剩余的最后一个物理卷。
+**vgreduce** 命令 通过删除LVM卷组中的物理卷来减少卷组容量。不能删除LVM卷组中剩余的最后一个物理卷。
 
 ### 语法
 
@@ -27,7 +27,7 @@ vgreduce(选项)(参数)
 
 ### 实例
 
-使用vgreduce命令从卷组"vg2000"中移除物理卷`/dev/sdb2`。在命令行中输入下面的命令：
+使用vgreduce 命令从卷组"vg2000"中移除物理卷`/dev/sdb2`。在命令行中输入下面的命令：
 
 ```shell
 [root@localhost ~]# vgreduce vg2000 /dev/sdb2    #将物理卷"/dev/sdb2"从卷组"vg2000"中删除

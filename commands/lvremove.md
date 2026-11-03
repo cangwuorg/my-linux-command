@@ -5,7 +5,7 @@ lvremove
 
 ## 补充说明
 
-**lvremove命令** 用于删除指定LVM逻辑卷。如果逻辑卷已经使用mount命令加载，则不能使用lvremove命令删除。必须使用umount命令卸载后，逻辑卷方可被删除。
+**lvremove** 命令 用于删除指定LVM逻辑卷。如果逻辑卷已经使用mount 命令加载，则不能使用lvremove 命令删除。必须使用umount 命令卸载后，逻辑卷方可被删除。
 
 ###  语法
 
@@ -25,7 +25,7 @@ lvremove(选项)(参数)
 
 ###  实例
 
-使用lvremove命令删除指定的逻辑卷。在命令行中输入下面的命令：
+使用lvremove 命令删除指定的逻辑卷。在命令行中输入下面的命令：
 
 ```shell
 [root@localhost ~]# lvremove /dev/vg1000/lvol0    #删除逻辑卷"lvol0"

@@ -5,7 +5,7 @@ echo
 
 ## 补充说明
 
-**echo命令** 用于在shell中打印shell变量的值，或者直接输出指定的字符串。linux的echo命令，在shell编程中极为常用, 在终端下打印变量value的时候也是常常用到的，因此有必要了解下echo的用法echo命令的功能是在显示器上显示一段文字，一般起到一个提示的作用。
+**echo** 命令 用于在shell中打印shell变量的值，或者直接输出指定的字符串。linux的echo 命令，在shell编程中极为常用, 在终端下打印变量value的时候也是常常用到的，因此有必要了解下echo的用法echo 命令的功能是在显示器上显示一段文字，一般起到一个提示的作用。
 
 ###  语法 
 
@@ -64,7 +64,7 @@ echo(选项)(参数)
 # /home/hope/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ```
 
-用echo命令打印带有色彩的文字：
+用echo 命令打印带有色彩的文字：
 
 **文字色：** 
 

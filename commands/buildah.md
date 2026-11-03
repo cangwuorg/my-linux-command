@@ -5,7 +5,7 @@ buildah
 
 ## 补充说明
 
-**buildah命令** 是红帽主导的容器构建工具，属于 `containers` 工具套件（与 podman、skopeo 配套）。它不需要运行 Docker daemon 或任何守护进程，直接在宿主机上通过内核特性构建 OCI 格式的容器镜像，适合在无 root 权限或轻量 CI 环境中使用。
+**buildah** 命令 是红帽主导的容器构建工具，属于 `containers` 工具套件（与 podman、skopeo 配套）。它不需要运行 Docker daemon 或任何守护进程，直接在宿主机上通过内核特性构建 OCI 格式的容器镜像，适合在无 root 权限或轻量 CI 环境中使用。
 
 buildah 支持两种构建方式：`buildah bud`（Build Using Dockerfile，与 `docker build` 对应）和 `buildah build`（后者的别名，新版默认命令）；也支持通过 `buildah from` + `buildah copy` + `buildah commit` 以脚本方式逐层组装镜像。构建出的镜像可以配合 podman 运行，或用 `buildah push` 推送到 registry。
 

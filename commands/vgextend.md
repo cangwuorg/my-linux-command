@@ -5,7 +5,7 @@ vgextend
 
 ## 补充说明
 
-**vgextend命令** 用于动态扩展LVM卷组，它通过向卷组中添加物理卷来增加卷组的容量。LVM卷组中的物理卷可以在使用vgcreate命令创建卷组时添加，也可以使用vgextend命令动态的添加。
+**vgextend** 命令 用于动态扩展LVM卷组，它通过向卷组中添加物理卷来增加卷组的容量。LVM卷组中的物理卷可以在使用vgcreate 命令创建卷组时添加，也可以使用vgextend 命令动态的添加。
 
 ###  语法
 
@@ -27,7 +27,7 @@ vgextend(选项)(参数)
 
 ###  实例
 
-使用vgextend命令向卷组"vg2000"中添加物理卷。在命令行中输入下面的命令：
+使用vgextend 命令向卷组"vg2000"中添加物理卷。在命令行中输入下面的命令：
 
 ```shell
 [root@localhost ~]# vgextend vg2000 /dev/sdb2     #将物理卷"/dev/sdb2"加入卷组"vg2000"

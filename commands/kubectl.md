@@ -5,7 +5,7 @@ Kubernetes集群管理工具
 
 ## 补充说明
 
-**kubectl命令** 是Kubernetes（简称K8s）的命令行工具，用于管理Kubernetes集群。它允许用户部署应用程序、查看和管理集群资源、查看日志、执行故障排除等操作。
+**kubectl** 命令 是Kubernetes（简称K8s）的命令行工具，用于管理Kubernetes集群。它允许用户部署应用程序、查看和管理集群资源、查看日志、执行故障排除等操作。
 
 kubectl是Kubernetes生态系统中最核心的工具之一，几乎所有与K8s集群的交互都会用到它。它通过Kubernetes API与集群通信，支持多种资源类型的管理，包括Pod、Deployment、Service、ConfigMap等。
 
@@ -261,8 +261,8 @@ rs -> replicasets
 
 ### 注意
 
-1. kubectl命令的行为取决于当前激活的上下文（context），可以通过`kubectl config get-contexts`查看。
-2. 大多数kubectl命令支持`--all-namespaces`或`-A`参数来跨命名空间操作。
+1. kubectl 命令的行为取决于当前激活的上下文（context），可以通过`kubectl config get-contexts`查看。
+2. 大多数kubectl 命令支持`--all-namespaces`或`-A`参数来跨命名空间操作。
 3. kubectl支持丰富的过滤器语法，可以使用`-l`或`--selector`参数按标签筛选资源。
 4. 对于大规模集群，建议使用`--field-selector`参数来减少API请求的数据量。
 5. kubectl v1.19+移除了部分已弃用的API，升级前请检查兼容性。

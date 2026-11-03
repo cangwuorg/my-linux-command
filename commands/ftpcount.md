@@ -5,9 +5,9 @@ ftpcount
 
 ## 补充说明
 
-**ftpcount命令** 用于显示目前已FTP登入的用户人数。执行这项指令可得知目前用FTP登入系统的人数以及FTP登入人数的上限。
+**ftpcount** 命令 用于显示目前已FTP登入的用户人数。执行这项指令可得知目前用FTP登入系统的人数以及FTP登入人数的上限。
 
-ftpcount命令通过读取/var/run/ftpd.counts文件来获取当前FTP连接的统计信息。该文件由vsftpd或其他FTP服务器进程维护，记录了当前每个用户的FTP连接数。
+ftpcount 命令通过读取/var/run/ftpd.counts文件来获取当前FTP连接的统计信息。该文件由vsftpd或其他FTP服务器进程维护，记录了当前每个用户的FTP连接数。
 
 ### 概要
 
@@ -25,7 +25,7 @@ ftpcount [选项]
 
 ### 参数
 
-ftpcount命令不接受文件参数，执行后自动读取FTP计数器文件并输出统计信息。
+ftpcount 命令不接受文件参数，执行后自动读取FTP计数器文件并输出统计信息。
 
 ### 实例
 
@@ -63,7 +63,7 @@ grep max_clients /etc/vsftpd.conf
 
 ### 注意
 
-1. ftpcount命令的输出依赖于FTP服务器（如vsftpd）正在运行并创建了ftpd.counts文件。
+1. ftpcount 命令的输出依赖于FTP服务器（如vsftpd）正在运行并创建了ftpd.counts文件。
 2. 如果FTP服务器未运行或配置文件不同，ftpd.counts文件可能不存在或位置不同。
 3. 在某些系统中，FTP计数器文件可能位于/var/run/vsftpd/ftpd.counts。
 4. 如果当前没有FTP用户登录，ftpcount可能显示"No FTP users"。

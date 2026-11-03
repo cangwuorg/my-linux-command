@@ -5,7 +5,7 @@ lftpget
 
 ## 补充说明
 
-**lftpget命令** 通过调用lftp指令下载指定的文件。
+**lftpget** 命令 通过调用lftp指令下载指定的文件。
 
 ###  语法
 

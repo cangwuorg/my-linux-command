@@ -36,7 +36,7 @@ suspend
 ```
 
 ```shell
-# 再打开一个终端，发送SIGCONT命令
+# 再打开一个终端，发送SIGCONT 命令
 kill -s SIGCONT PID
 # 此时之前的终端结束挂起状态，可以正常交互。
 ```

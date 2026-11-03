@@ -5,7 +5,7 @@ ip
 
 ## 补充说明
 
-**ip命令** 用来显示或操纵Linux主机的路由、网络设备、策略路由和隧道，是Linux下较新的功能强大的网络配置工具。
+**ip** 命令 用来显示或操纵Linux主机的路由、网络设备、策略路由和隧道，是Linux下较新的功能强大的网络配置工具。
 
 ###  语法 
 
@@ -63,7 +63,7 @@ ip route del default          # 删除默认路由
 ip route delete 192.168.1.0/24 dev eth0 # 删除路由
 ```
 
-**用ip命令显示网络设备的运行状态** 
+**用ip 命令显示网络设备的运行状态** 
 
 ```shell
 [root@localhost ~]# ip link list

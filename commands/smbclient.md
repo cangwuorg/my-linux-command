@@ -5,7 +5,7 @@ smbclient
 
 ## 补充说明
 
-**smbclient命令** 属于samba套件，它提供一种命令行使用交互式方式访问samba服务器的共享资源。
+**smbclient** 命令 属于samba套件，它提供一种命令行使用交互式方式访问samba服务器的共享资源。
 
 ###  语法
 
@@ -55,11 +55,11 @@ smbclient -L 198.168.0.1 -U username%password
 smbclient //192.168.0.1/tmp  -U username%password
 ```
 
-执行smbclient命令成功后，进入smbclient环境，出现提示符：`smb:/>`
+执行smbclient 命令成功后，进入smbclient环境，出现提示符：`smb:/>`
 
-这里有许多命令和ftp命令相似，如cd 、lcd、get、megt、put、mput等。通过这些命令，我们可以访问远程主机的共享资源。
+这里有许多命令和ftp 命令相似，如cd 、lcd、get、megt、put、mput等。通过这些命令，我们可以访问远程主机的共享资源。
 
- **直接一次性使用smbclient命令** 
+ **直接一次性使用smbclient 命令** 
 
 ```shell
 smbclient -c "ls"  //192.168.0.1/tmp  -U username%password

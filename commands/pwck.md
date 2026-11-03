@@ -5,7 +5,7 @@ pwck
 
 ## 补充说明
 
-**pwck命令** 用来验证系统认证文件`/etc/passwd`和`/etc/shadow`的内容和格式的完整性。
+**pwck** 命令 用来验证系统认证文件`/etc/passwd`和`/etc/shadow`的内容和格式的完整性。
 
 ###  语法
 

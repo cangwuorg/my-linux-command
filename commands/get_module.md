@@ -5,7 +5,7 @@ get_module
 
 ## 补充说明
 
-**get_module命令** 用于获取Linux内核模块的详细信息。
+**get_module** 命令 用于获取Linux内核模块的详细信息。
 
 ###  语法
 
@@ -15,7 +15,7 @@ get_module 模块名
 
 ###  实例
 
-使用lsmod命令查看内核模块：
+使用lsmod 命令查看内核模块：
 
 ```shell
 lsmod | head -5
@@ -26,7 +26,7 @@ crypto_api             12609  1 xfrm_nalgo
 ip_conntrack_ftp       11569  0
 ```
 
-使用get_module命令查看模块详细信息：
+使用get_module 命令查看模块详细信息：
 
 ```shell
 get_module ipv6

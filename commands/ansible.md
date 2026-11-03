@@ -5,7 +5,7 @@ ansible
 
 ## 补充说明
 
-**ansible命令** 是一款强大的自动化运维工具，基于Python开发，采用SSH协议进行远程管理，无需在被管理节点安装代理。Ansible可以实现自动化部署、配置管理、应用部署、任务编排等多种IT自动化需求。
+**ansible** 命令 是一款强大的自动化运维工具，基于Python开发，采用SSH协议进行远程管理，无需在被管理节点安装代理。Ansible可以实现自动化部署、配置管理、应用部署、任务编排等多种IT自动化需求。
 
 Ansible的核心特点是：无代理架构（Agentless）、幂等性（Idempotent）、使用YAML格式的Playbook描述自动化任务、基于SSH通信、模块化设计等。它使用简单直观，适合中小规模的自动化运维场景。
 
@@ -214,7 +214,7 @@ ansible-playbook site.yml -e "nginx_port=8080"
 # 执行Playbook并指定inventory文件
 ansible-playbook site.yml -i inventory.ini
 
-# 使用adhoc命令批量更新系统
+# 使用adhoc 命令批量更新系统
 ansible all -m shell -a "yum update -y" --limit centos_servers
 
 # 批量检查磁盘空间

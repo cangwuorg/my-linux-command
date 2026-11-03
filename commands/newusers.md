@@ -5,7 +5,7 @@ newusers
 
 ## 补充说明
 
-**newusers命令** 用于批处理的方式一次创建多个命令。
+**newusers** 命令 用于批处理的方式一次创建多个命令。
 
 ###  语法
 
@@ -19,7 +19,7 @@ newusers(参数)
 
 ###  实例
 
-实用newusers命令批量添加用户：
+实用newusers 命令批量添加用户：
 
 用法很简单，newusers后面直接跟一个文件，文件格式和`/etc/passwd`的格式相同。
 

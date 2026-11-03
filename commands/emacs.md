@@ -5,7 +5,7 @@ emacs
 
 ## 补充说明
 
-**emacs命令** 是由GNU组织的创始人Richard Stallman开发的一个功能强大的全屏文本编辑器，它支持多种编程语言，具有很多优良的特性。有众多的系统管理员和软件开发者使用emacs。
+**emacs** 命令 是由GNU组织的创始人Richard Stallman开发的一个功能强大的全屏文本编辑器，它支持多种编程语言，具有很多优良的特性。有众多的系统管理员和软件开发者使用emacs。
 
 ###  语法
 
@@ -29,7 +29,7 @@ emacs(选项)(参数)
 
 文件：指定要编辑的文本文件。
 
-## emacs命令操作大全  
+## emacs 命令操作大全  
 
 基本命令
 
@@ -42,7 +42,7 @@ C-g : 取消未完成的命令
 编辑
 
 ```shell
-C-z (redefined): Undo；原来C-z是挂起Emacs（然后用fg命令调出）；C-x u 是默认的命令； 移动一下光标，再C-z就可以redo
+C-z (redefined): Undo；原来C-z是挂起Emacs（然后用fg 命令调出）；C-x u 是默认的命令； 移动一下光标，再C-z就可以redo
 M-d : 删除光标后的词语
 ```
 
@@ -151,7 +151,7 @@ C-h i : 看Info
 ```shell
 C-M-\ : 对选中区域，按照某种格式(比如C程序)进行格式化
 C-x h : 全部选中
-M-! : 执行外部shell命令
+M-! : 执行外部shell 命令
 M-x shell : 模拟shell的buffer
 M-x term : 模拟terminal, C-c k 关闭terminal
 C-x C-q : 修改buffer的只读属性

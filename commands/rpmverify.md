@@ -5,7 +5,7 @@ rpmverify
 
 ## 补充说明
 
-**rpmverify命令** 用来验证已安装的rpm软件包的正确性。
+**rpmverify** 命令 用来验证已安装的rpm软件包的正确性。
 
 ###  语法
 

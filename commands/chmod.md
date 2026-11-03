@@ -66,7 +66,7 @@ ls -la
   -rw-r--r--   1 user  staff   651 Oct 12 12:53 .gitmodules
 
 # 第1位如果是d则代表目录，是-则代表普通文件。
-# 更多详情请参阅info coreutils 'ls invocation'（ls命令的info文档）的'-l'选项部分。
+# 更多详情请参阅info coreutils 'ls invocation'（ls 命令的info文档）的'-l'选项部分。
 # 第2到4位代表当前用户的权限。
 # 第5到7位代表组用户的权限。
 # 第8到10位代表其他用户的权限。

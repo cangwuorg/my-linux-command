@@ -5,7 +5,7 @@ convertquota
 
 ## 补充说明
 
-**convertquota命令** 用于将老的磁盘额数据文件（“quota.user”和“quota.group”）转换为新格式的文件（“quota.user”和“quota.group”）。
+**convertquota** 命令 用于将老的磁盘额数据文件（“quota.user”和“quota.group”）转换为新格式的文件（“quota.user”和“quota.group”）。
 
 ###  语法
 

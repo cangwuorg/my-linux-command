@@ -5,7 +5,7 @@ git
 
 ## 补充说明
 
-**git命令** 很多人都知道，Linus在1991年创建了开源的Linux，从此，Linux系统不断发展，已经成为最大的服务器系统软件了。
+**git** 命令 很多人都知道，Linus在1991年创建了开源的Linux，从此，Linux系统不断发展，已经成为最大的服务器系统软件了。
 
 Linus虽然创建了Linux，但Linux的壮大是靠全世界热心的志愿者参与的，这么多人在世界各地为Linux编写代码，那Linux的代码是如何管理的呢？
 
@@ -625,7 +625,7 @@ git blame 文件名     # 显示文件的每一行是在那个版本最后修改
 git whatchanged 文件名  # 显示某个文件的每个版本提交信息：提交日期，提交人员，版本号，提交备注（没有修改细节）  
 ```
 
-### 打造自己的git命令
+### 打造自己的git 命令
 
 ```shell
 git config --global alias.st status
@@ -634,7 +634,7 @@ git config --global alias.co checkout
 git config --global alias.ci commit
 ```
 
-配置好后再输入git命令的时候就不用再输入一大段了，例如我们要查看状态，只需：
+配置好后再输入git 命令的时候就不用再输入一大段了，例如我们要查看状态，只需：
 
 ```shell
 git st

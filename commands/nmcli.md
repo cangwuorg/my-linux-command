@@ -5,7 +5,7 @@ nmcli
 
 ## 补充说明
 
-**nmcli命令** 是 NetworkManager client 网络管理客户端。
+**nmcli** 命令 是 NetworkManager client 网络管理客户端。
 
 ###  语法
 

@@ -9,8 +9,8 @@ inotifywait
 
  **inotify-tools** 是一个C库和一组命令行的工作提供Linux下inotify的简单接口。inotify-tools安装后会得到`inotifywait`和`inotifywatch`这两条命令：
 
-*    **inotifywait命令** 可以用来收集有关文件访问信息，Linux发行版一般没有包括这个命令，需要安装inotify-tools，这个命令还需要将inotify支持编译入Linux内核，好在大多数Linux发行版都在内核中启用了inotify。
-*    **inotifywatch命令** 用于收集关于被监视的文件系统的统计数据，包括每个 inotify 事件发生多少次。
+*    **inotifywait** 命令 可以用来收集有关文件访问信息，Linux发行版一般没有包括这个命令，需要安装inotify-tools，这个命令还需要将inotify支持编译入Linux内核，好在大多数Linux发行版都在内核中启用了inotify。
+*    **inotifywatch** 命令 用于收集关于被监视的文件系统的统计数据，包括每个 inotify 事件发生多少次。
 
 开始之前需要检测系统内核是否支持inotify：
 
@@ -69,7 +69,7 @@ inotifywait: error while loading shared libraries: libinotifytools.so.0: cannot 
 64位系统：ln -s /usr/local/lib/libinotifytools.so.0 /usr/lib64/libinotifytools.so.0
 ```
 
-###  inotifywait命令使用
+###  inotifywait 命令使用
 
 ```shell
 #!/bin/bash
@@ -97,7 +97,7 @@ path=$1
 04/01/13/16:35 /data/wsdata/tools/ .j.jsp.swp
 ```
 
-###  inotifywait命令参数
+###  inotifywait 命令参数
 
 * `-m`是要持续监视变化。
 * `-r`使用递归形式监视目录。

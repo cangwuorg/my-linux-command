@@ -5,7 +5,7 @@ linux中防火墙软件
 
 ## 补充说明
 
-**ip6tables命令** 和iptables一样，都是linux中防火墙软件，不同的是ip6tables采用的TCP/ip协议为IPv6。
+**ip6tables** 命令 和iptables一样，都是linux中防火墙软件，不同的是ip6tables采用的TCP/ip协议为IPv6。
 
 ###  语法
 

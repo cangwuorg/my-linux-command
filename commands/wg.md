@@ -5,7 +5,7 @@ WireGuard VPN 的配置与控制工具。
 
 ## 补充说明
 
-**wg命令** 用于配置和控制 WireGuard 网络接口（配合 `wg-quick` 使用更简单）。WireGuard 是现代内核级 VPN：加密算法固定、代码量小、性能高、漫游无缝，是 VPS 间组网/科学上网的主流方案。
+**wg** 命令 用于配置和控制 WireGuard 网络接口（配合 `wg-quick` 使用更简单）。WireGuard 是现代内核级 VPN：加密算法固定、代码量小、性能高、漫游无缝，是 VPS 间组网/科学上网的主流方案。
 
 典型分工：`wg-quick up wg0` 读取 `/etc/wireguard/wg0.conf` 建隧道（含路由与 IP），`wg` 查看状态。
 

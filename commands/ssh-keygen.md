@@ -5,7 +5,7 @@ ssh-keygen
 
 ## 补充说明
 
-**ssh-keygen命令** 用于为“ssh”生成、管理和转换认证密钥，它支持RSA和DSA两种认证密钥。
+**ssh-keygen** 命令 用于为“ssh”生成、管理和转换认证密钥，它支持RSA和DSA两种认证密钥。
 
 ###  语法
 

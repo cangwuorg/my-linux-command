@@ -5,7 +5,7 @@ getsebool
 
 ## 补充说明
 
-**getsebool命令** 是用来查询SElinux策略内各项规则的布尔值。SELinux的策略与规则管理相关命令：seinfo命令、sesearch命令、getsebool命令、setsebool命令、semanage命令。
+**getsebool** 命令 是用来查询SElinux策略内各项规则的布尔值。SELinux的策略与规则管理相关命令：seinfo 命令、sesearch 命令、getsebool 命令、setsebool 命令、semanage 命令。
 
 ###  语法
 

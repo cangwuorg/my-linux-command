@@ -5,7 +5,7 @@ resolvectl
 
 ## 补充说明
 
-**resolvectl命令** 用于查询和管理 systemd-resolved 服务的 DNS 配置：查看每个链路（网卡）使用的 DNS 服务器、手动设 DNS、刷新缓存、查询单条记录。比直接改 `/etc/resolv.conf` 更可靠（systemd-resolved 管理下该文件是符号链接）。
+**resolvectl** 命令 用于查询和管理 systemd-resolved 服务的 DNS 配置：查看每个链路（网卡）使用的 DNS 服务器、手动设 DNS、刷新缓存、查询单条记录。比直接改 `/etc/resolv.conf` 更可靠（systemd-resolved 管理下该文件是符号链接）。
 
 ### 语法
 

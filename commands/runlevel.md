@@ -5,7 +5,7 @@ runlevel
 
 ## 补充说明
 
-**runlevel命令** 用于打印当前Linux系统的运行等级。
+**runlevel** 命令 用于打印当前Linux系统的运行等级。
 
 ###  语法
 
@@ -34,6 +34,6 @@ S s Single user mode
 
 多数的桌面的linux系统缺省的runlevel是5，用户登陆时是图形界面，而多数的服务器版本的linux系统缺省的runlevel是3，用户登陆时是字符界面，runlevel 1和2除了调试之外很少使用，runlevel s和S并不是直接给用户使用，而是用来为Single user mode作准备。
 
-linux的运行模式比起windows的启动模式的优势在于：你可以在系统空闲时使用init命令切换你现在使用的runlevel，另外，当你关闭或者启动linux系统时你已经不知不觉中切换你的runlevel，系统关机进程需要调用runlevel(0或6)来关闭所有正在运行中的进程。
+linux的运行模式比起windows的启动模式的优势在于：你可以在系统空闲时使用init 命令切换你现在使用的runlevel，另外，当你关闭或者启动linux系统时你已经不知不觉中切换你的runlevel，系统关机进程需要调用runlevel(0或6)来关闭所有正在运行中的进程。
 
 

@@ -5,9 +5,9 @@ kernelversion
 
 ## 补充说明
 
-**kernelversion命令** 用于打印当前Linux内核的主版本号。它是debianutils包的一部分，主要用于脚本中判断内核版本是否满足某些条件。
+**kernelversion** 命令 用于打印当前Linux内核的主版本号。它是debianutils包的一部分，主要用于脚本中判断内核版本是否满足某些条件。
 
-kernelversion命令输出的版本号格式为主版本号.次版本号，例如5.10、4.19等。它提取的是 /proc/version 或 uname -r 中的内核版本信息的前两部分。
+kernelversion 命令输出的版本号格式为主版本号.次版本号，例如5.10、4.19等。它提取的是 /proc/version 或 uname -r 中的内核版本信息的前两部分。
 
 ### 概要
 
@@ -24,7 +24,7 @@ kernelversion
 
 ### 参数
 
-kernelversion命令不接受任何参数，执行后即输出当前内核的主版本号。
+kernelversion 命令不接受任何参数，执行后即输出当前内核的主版本号。
 
 ### 实例
 
@@ -41,7 +41,7 @@ else
     echo "内核版本符合要求"
 fi
 
-# 结合uname命令查看更详细的版本信息
+# 结合uname 命令查看更详细的版本信息
 uname -r
 # 输出示例: 5.10.0-xxx-amd64
 
@@ -58,7 +58,7 @@ uname -a
 
 ### 注意
 
-1. kernelversion命令仅在安装了debianutils包的Debian/Ubuntu系统上可用。
+1. kernelversion 命令仅在安装了debianutils包的Debian/Ubuntu系统上可用。
 2. 它输出的只是主版本号（如5.10），不包含修订号和发行信息。如需完整版本号，请使用uname -r。
 3. kernelversion的比较需要注意字符串比较和数值比较的区别，建议在脚本中使用dpkg --compare-versions进行版本比较。
 4. 该命令在RHEL/CentOS等其他发行版中可能不可用，可使用uname -r作为替代方案。

@@ -5,7 +5,7 @@ mount
 
 ## 补充说明
 
-**mount命令** Linux mount命令是经常会使用到的命令，它用于挂载Linux系统外的文件。
+**mount** 命令 Linux mount 命令是经常会使用到的命令，它用于挂载Linux系统外的文件。
 
 如果通过webdav协议挂载网络磁盘，需要运行指令`apt install davfs2`安装必要的组件
 

@@ -5,7 +5,7 @@ edquota
 
 ## 补充说明
 
-**edquota命令** 用于编辑指定用户或工作组磁盘配额。edquota预设会使用vi来编辑使用者或群组的quota设置。
+**edquota** 命令 用于编辑指定用户或工作组磁盘配额。edquota预设会使用vi来编辑使用者或群组的quota设置。
 
 ###  语法
 
@@ -134,13 +134,13 @@ edquota -p lanf -u Jack Tom Chen
 
 这样一来，这三个用户就被赋予了和lanf一样的磁盘配额。
 
-对组的配额，除了edquota命令中对应`-u`选项的改为`-g`选项，例如下面对webterm1组的操作：
+对组的配额，除了edquota 命令中对应`-u`选项的改为`-g`选项，例如下面对webterm1组的操作：
 
 ```shell
 edquota -g webterm1
 ```
 
-实际上，以上的限制只是对用户设定的硬限制在起作用。如果需要使软限制也起作用的话，还需要对用户的软限制设定宽限期，缺省的软限制的宽限期是无穷，这可以使用edquota命令的`-t`选项来实现。运行下面的命令：
+实际上，以上的限制只是对用户设定的硬限制在起作用。如果需要使软限制也起作用的话，还需要对用户的软限制设定宽限期，缺省的软限制的宽限期是无穷，这可以使用edquota 命令的`-t`选项来实现。运行下面的命令：
 
 ```shell
 edquota -t
@@ -170,7 +170,7 @@ Grace period before enforcing soft limits for users:
 setquota –u / 2000 2500 100 110 bye2000
 ```
 
-以下是setquota命令用法的简单描述：
+以下是setquota 命令用法的简单描述：
 
 ```shell
 setquota [ -u|-g ] 装载点 软块数 硬块数 软文件数 硬文件数 用户名/组名

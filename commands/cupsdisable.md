@@ -5,7 +5,7 @@ cupsdisable
 
 ## 补充说明
 
-**cupsdisable命令** 用于停止指定的打印机。
+**cupsdisable** 命令 用于停止指定的打印机。
 
 ###  语法
 

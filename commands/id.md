@@ -79,7 +79,7 @@ uid=0(root) gid=0(root) groups=0(root),1(bin),2(daemon),3(sys),4(adm),6(disk),10
 0
 ```
 
-输出特定用户信息，我们可以输出特定的用户信息相关的UID和GID。只需要在id命令后跟上用户名：
+输出特定用户信息，我们可以输出特定的用户信息相关的UID和GID。只需要在id 命令后跟上用户名：
 
 ```shell
 [root@localhost ~]# id www

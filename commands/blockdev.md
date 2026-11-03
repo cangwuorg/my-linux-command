@@ -5,7 +5,7 @@ blockdev
 
 ## 补充说明
 
-**blockdev命令** 在命令调用“ioxtls”函数，以实现对设备的控制。
+**blockdev** 命令 在命令调用“ioxtls”函数，以实现对设备的控制。
 
 ###  语法
 

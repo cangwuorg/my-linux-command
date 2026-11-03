@@ -5,7 +5,7 @@ dnsdomainname
 
 ## 补充说明
 
-**dnsdomainname命令** 用于定义DNS系统中FQDN名称中的域名。
+**dnsdomainname** 命令 用于定义DNS系统中FQDN名称中的域名。
 
 ###  语法
 

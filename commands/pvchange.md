@@ -5,7 +5,7 @@ pvchange
 
 ## 补充说明
 
-**pvchange命令** 允许管理员改变物理卷的分配许可。如果物理卷出现故障，可以使用pvchange命令禁止分配物理卷上的PE。
+**pvchange** 命令 允许管理员改变物理卷的分配许可。如果物理卷出现故障，可以使用pvchange 命令禁止分配物理卷上的PE。
 
 ### 语法
 
@@ -26,7 +26,7 @@ pvchange(选项)(参数)
 
 ### 实例
 
-使用pvchange命令禁止分配指定物理卷上的PE。在命令行中输入下面的命令：
+使用pvchange 命令禁止分配指定物理卷上的PE。在命令行中输入下面的命令：
 
 ```shell
 pvchange -x n /dev/sdb1     #禁止分配"/dev/sdb1"上的PE

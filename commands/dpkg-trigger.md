@@ -5,7 +5,7 @@ Debian Linux下的软件包触发器
 
 ## 补充说明
 
-**dpkg-trigger命令** 是Debian Linux下的软件包触发器。
+**dpkg-trigger** 命令 是Debian Linux下的软件包触发器。
 
 ###  语法
 

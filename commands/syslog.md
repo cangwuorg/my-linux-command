@@ -13,7 +13,7 @@ syslog
 
 ### 使用方法
 
-在/var/log中创建并写入日志信息是由syslog协议处理的，是由守护进程sylogd负责执行。每个标准的进程都可以用syslog记录日志。可以使用logger命令通过syslogd记录日志。
+在/var/log中创建并写入日志信息是由syslog协议处理的，是由守护进程sylogd负责执行。每个标准的进程都可以用syslog记录日志。可以使用logger 命令通过syslogd记录日志。
 
 要向syslog文件/var/log/messages中记录日志信息：
 

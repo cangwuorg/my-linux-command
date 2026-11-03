@@ -5,7 +5,7 @@ grpunconv
 
 ## 补充说明
 
-**grpunconv命令** 用来关闭群组的投影密码。它会把密码从gshadow文件内，回存到group文件里。
+**grpunconv** 命令 用来关闭群组的投影密码。它会把密码从gshadow文件内，回存到group文件里。
 
 ###  语法
 

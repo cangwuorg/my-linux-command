@@ -5,7 +5,7 @@ squid服务器的客户端管理工具
 
 ## 补充说明
 
-**squidclient命令** 使用squid服务器的客户端管理工具，它可以查看squid服务器的详细运行信息和管理squid服务器。
+**squidclient** 命令 使用squid服务器的客户端管理工具，它可以查看squid服务器的详细运行信息和管理squid服务器。
 
 ###  语法
 

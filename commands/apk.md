@@ -16,7 +16,7 @@ apk del openssh openntp vim
 
 ### 升级
 
-upgrade命令升级系统已安装的所以软件包（一般包括内核），当然也可指定仅升级部分软件包（通过-u或–upgrade选择指定）。
+upgrade 命令升级系统已安装的所以软件包（一般包括内核），当然也可指定仅升级部分软件包（通过-u或–upgrade选择指定）。
 
 ```shell
 apk update # 更新最新本地镜像源
@@ -35,7 +35,7 @@ apk search -v -d 'docker' # 通过描述文件查找特定的软件包
 
 ### 查看包信息
 
-info命令用于显示软件包的信息。
+info 命令用于显示软件包的信息。
 
 ```shell
 apk info # 列出所有已安装的软件包

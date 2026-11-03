@@ -5,7 +5,7 @@ iptstate
 
 ## 补充说明
 
-**iptstate命令** 以top指令类似的风格时显示Linux内核中iptables的工作状态。
+**iptstate** 命令 以top指令类似的风格时显示Linux内核中iptables的工作状态。
 
 ###  语法
 

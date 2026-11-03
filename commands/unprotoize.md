@@ -5,7 +5,7 @@ unprotoize
 
 ## 补充说明
 
-**unprotoize命令** 属于gcc套件，用于删除C语言源代码文件中的函数原型。
+**unprotoize** 命令 属于gcc套件，用于删除C语言源代码文件中的函数原型。
 
 ###  语法
 

@@ -7,7 +7,7 @@ awk
 
 **awk** 是一种编程语言，用于在linux/unix下对文本和数据进行处理。数据可以来自标准输入(stdin)、一个或多个文件，或其它命令的输出。它支持用户自定义函数和动态正则表达式等先进功能，是linux/unix下的一个强大编程工具。它在命令行中使用，但更多是作为脚本来使用。awk有很多内建的功能，比如数组、函数等，这是它和C语言的相同之处，灵活性是awk最大的优势。
 
-## awk命令格式和选项  
+## awk 命令格式和选项  
 
 **语法形式** 
 
@@ -20,7 +20,7 @@ awk [options] -f scriptfile var=value file(s)
 
 *  **-F fs** fs指定输入分隔符，fs可以是字符串或正则表达式，如-F:，默认的分隔符是连续的空格或制表符
 *  **-v var=value** 赋值一个用户定义变量，将外部变量传递给awk
-*  **-f scripfile** 从脚本文件中读取awk命令
+*  **-f scripfile** 从脚本文件中读取awk 命令
 *  **-m[fr] val** 对val值设置内在限制，-mf选项限制分配给val的最大块数目；-mr选项限制记录的最大数目。这两个功能是Bell实验室版awk的扩展功能，在标准awk中不适用。
 
 ## awk模式和操作  
@@ -415,7 +415,7 @@ awk getline从整体上来说，用法说明：
 awk 'BEGIN{ "date" | getline out; print out }' test
 ```
 
-执行shell的date命令，并通过管道输出给getline，然后getline从管道中读取并将输入赋值给out，split函数把变量out转化成数组mon，然后打印数组mon的第二个元素：
+执行shell的date 命令，并通过管道输出给getline，然后getline从管道中读取并将输入赋值给out，split函数把变量out转化成数组mon，然后打印数组mon的第二个元素：
 
 ```shell
 awk 'BEGIN{ "date" | getline out; split(out,mon); print mon[2] }' test

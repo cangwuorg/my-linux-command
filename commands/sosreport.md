@@ -5,7 +5,7 @@ sosreport
 
 ## 补充说明
 
-**sosreport命令** 是一个配置和数据收集实用程序，用于收集系统配置、日志文件和诊断信息，以便进行故障排除和分析。它将信息打包到一个压缩的tar文件中，便于传输和分析。sosreport是Red Hat Enterprise Linux系统中用于技术支持的标准工具。
+**sosreport** 命令 是一个配置和数据收集实用程序，用于收集系统配置、日志文件和诊断信息，以便进行故障排除和分析。它将信息打包到一个压缩的tar文件中，便于传输和分析。sosreport是Red Hat Enterprise Linux系统中用于技术支持的标准工具。
 
 ### 语法
 

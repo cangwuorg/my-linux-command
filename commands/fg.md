@@ -26,12 +26,12 @@ job_spec（可选）：指定要移动到前台执行的作业标识符，可以
 ## 例子
 
 ```shell
-# 运行sleep命令，然后按下ctrl+z。
+# 运行sleep 命令，然后按下ctrl+z。
 sleep 60
 ^Z
 [1]+  Stopped                 sleep 60
 
-# 使用fg命令使得作业在前台运行。
+# 使用fg 命令使得作业在前台运行。
 fg %1
 
 # 返回信息：

@@ -5,7 +5,7 @@ Debian Linux发行版中的APT软件包管理工具
 
 ## 补充说明
 
-**apt-get命令** 是Debian Linux发行版中的APT软件包管理工具。所有基于Debian的发行都使用这个包管理系统。deb包可以把一个应用的文件包在一起，大体就如同Windows上的安装文件。
+**apt-get** 命令 是Debian Linux发行版中的APT软件包管理工具。所有基于Debian的发行都使用这个包管理系统。deb包可以把一个应用的文件包在一起，大体就如同Windows上的安装文件。
 
 ###  语法
 
@@ -36,13 +36,13 @@ apt-get clean        # 删除软件包的安装包
 
 ###  实例
 
-使用apt-get命令的第一步就是引入必需的软件库，Debian的软件库也就是所有Debian软件包的集合，它们存在互联网上的一些公共站点上。把它们的地址加入，apt-get就能搜索到我们想要的软件。/etc/apt/sources.list是存放这些地址列表的配置文件，其格式如下：
+使用apt-get 命令的第一步就是引入必需的软件库，Debian的软件库也就是所有Debian软件包的集合，它们存在互联网上的一些公共站点上。把它们的地址加入，apt-get就能搜索到我们想要的软件。/etc/apt/sources.list是存放这些地址列表的配置文件，其格式如下：
 
 ```shell
 deb web或[ftp地址] [发行版名字] main/contrib/non-[free]
 ```
 
-我们常用的Ubuntu就是一个基于Debian的发行，我们使用apt-get命令获取这个列表，以下是我整理的常用命令：
+我们常用的Ubuntu就是一个基于Debian的发行，我们使用apt-get 命令获取这个列表，以下是我整理的常用命令：
 
 在修改`/etc/apt/sources.list`或者`/etc/apt/preferences`之后运行该命令。此外您需要定期运行这一命令以确保您的软件包列表是最新的：
 

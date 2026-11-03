@@ -5,7 +5,7 @@ Ubuntu 的网络配置工具，通过 YAML 文件声明网络接口。
 
 ## 补充说明
 
-**netplan命令** 是 Ubuntu 17.10+ 引入的声明式网络配置工具。配置写在 `/etc/netplan/*.yaml`，由 netplan 渲染给底层 systemd-networkd 或 NetworkManager 执行。VPS 上改 IP、网关、DNS 都通过它完成。
+**netplan** 命令 是 Ubuntu 17.10+ 引入的声明式网络配置工具。配置写在 `/etc/netplan/*.yaml`，由 netplan 渲染给底层 systemd-networkd 或 NetworkManager 执行。VPS 上改 IP、网关、DNS 都通过它完成。
 
 修改后必须 `sudo netplan apply` 才生效。
 

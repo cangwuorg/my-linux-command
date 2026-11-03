@@ -5,7 +5,7 @@ hostname
 
 ## 补充说明
 
-**hostname命令** 
+**hostname** 命令 
 用于显示和设置系统的主机名称。
 
 - 环境变量 `HOSTNAME` 也保存了当前的主机名。

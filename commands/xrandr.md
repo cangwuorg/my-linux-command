@@ -5,7 +5,7 @@ X 窗口系统配置管理工具
 
 ## 补充说明
 
-**xrandr命令**RandR（Rotate and Resize，旋转与缩放）是一个X窗口系统扩展，允许客户端动态调整（即缩放、旋转、翻转）屏幕。xrandr是一款官方的randr扩展配置工具。
+**xrandr** 命令RandR（Rotate and Resize，旋转与缩放）是一个X窗口系统扩展，允许客户端动态调整（即缩放、旋转、翻转）屏幕。xrandr是一款官方的randr扩展配置工具。
 
 ### 语法
 

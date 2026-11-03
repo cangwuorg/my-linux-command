@@ -5,7 +5,7 @@ md5sum
 
 ## 补充说明
 
-**md5sum命令** 采用MD5报文摘要算法（128位）计算和检查文件的校验和。一般来说，安装了Linux后，就会有md5sum这个工具，直接在命令行终端直接运行。
+**md5sum** 命令 采用MD5报文摘要算法（128位）计算和检查文件的校验和。一般来说，安装了Linux后，就会有md5sum这个工具，直接在命令行终端直接运行。
 
 MD5算法常常被用来验证网络文件传输的完整性，防止文件被人篡改。MD5 全称是报文摘要算法（Message-Digest Algorithm 5），此算法对任意长度的信息逐位进行计算，产生一个二进制长度为128位（十六进制长度就是32位）的“指纹”（或称“报文摘要”），不同的文件产生相同的报文摘要的可能性是非常非常之小的。
 
@@ -67,7 +67,7 @@ md5sum testfile -c testfile.md5
 forsort: OK
 ```
 
-此时，md5sum命令返回0。
+此时，md5sum 命令返回0。
 
 如果文件发生了变化，输出应该如下：
 
@@ -76,7 +76,7 @@ forsort: FAILED
 md5sum: WARNING: 1 of 1 computed checksum did NOT match
 ```
 
-此时，md5sum命令返回非0。
+此时，md5sum 命令返回非0。
 
 这里，检查用的文件名随意。如果不想有任何输出，则`md5sum testfile --status -c testfile.md5`，这时候通过返回值来检测结果。
 

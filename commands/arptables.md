@@ -5,7 +5,7 @@ arptables
 
 ## 补充说明
 
-**arptables命令** 用来设置、维护和检查Linux内核中的arp包过滤规则表。
+**arptables** 命令 用来设置、维护和检查Linux内核中的arp包过滤规则表。
 
 ###  语法
 

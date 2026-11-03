@@ -5,7 +5,7 @@ cupsenable
 
 ## 补充说明
 
-**cupsenable命令** 用于启动指定的打印机。
+**cupsenable** 命令 用于启动指定的打印机。
 
 ###  语法
 

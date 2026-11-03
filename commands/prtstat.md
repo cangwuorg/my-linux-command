@@ -5,7 +5,7 @@ prtstat
 
 ## 补充说明
 
-**prtstat命令**打印指定进程的统计信息。这个信息来自/proc/PID/stat文件。
+**prtstat** 命令打印指定进程的统计信息。这个信息来自/proc/PID/stat文件。
 
 ## 语法
 

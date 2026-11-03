@@ -1,11 +1,11 @@
 hcitool
 ===
 
-hcitool是一个Linux命令行工具，用于管理和调试蓝牙设备。它可以用于扫描周围的蓝牙设备、连接到蓝牙设备发送命令和数据包等。
+hcitool是一个Linux 命令行工具，用于管理和调试蓝牙设备。它可以用于扫描周围的蓝牙设备、连接到蓝牙设备发送命令和数据包等。
 
 ## 安装
 
-hcitool是一个Linux命令行工具，通常已经预装在大多数Linux行版中。如果您的系统中没有安装hcitool，可以使用以下命令进行安装(debian系列发行示例)
+hcitool是一个Linux 命令行工具，通常已经预装在大多数Linux行版中。如果您的系统中没有安装hcitool，可以使用以下命令进行安装(debian系列发行示例)
 
 ```bash
 sudo apt-get install bluez
@@ -30,7 +30,7 @@ sudo apt-get install bluez
     info 从远程设备获取信息
     spinq   启动定期查询
     epinq   退出定期查询
-    cmd 提交任意HCI命令
+    cmd 提交任意HCI 命令
     con 显示活动连接
     cc 创建到远程设备的连接
     dc 断开与远程设备的连接

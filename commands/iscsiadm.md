@@ -5,7 +5,7 @@ iscsiadm
 
 ## 补充说明
 
-**iscsiadm命令** 用于管理 iSCSI（Internet Small Computer System Interface）存储连接。iSCSI 是一种基于网络的存储协议，允许在计算机之间传输块级别的数据。iscsiadm 命令提供了与 iSCSI 存储设备进行连接、配置和管理的功能。
+**iscsiadm** 命令 用于管理 iSCSI（Internet Small Computer System Interface）存储连接。iSCSI 是一种基于网络的存储协议，允许在计算机之间传输块级别的数据。iscsiadm 命令提供了与 iSCSI 存储设备进行连接、配置和管理的功能。
 ```shell
 yum install iscsi-initiator-utils   #安装iscsiadm
 /etc/iscsi/initiatorname.iscsi      #iscsi启动器名称配置文件位置

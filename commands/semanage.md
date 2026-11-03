@@ -5,7 +5,7 @@ semanage
 
 ## 补充说明
 
-**semanage命令** 是用来查询与修改SELinux默认目录的安全上下文。SELinux的策略与规则管理相关命令：seinfo命令、sesearch命令、getsebool命令、setsebool命令、semanage命令。
+**semanage** 命令 是用来查询与修改SELinux默认目录的安全上下文。SELinux的策略与规则管理相关命令：seinfo 命令、sesearch 命令、getsebool 命令、setsebool 命令、semanage 命令。
 
 ###  语法
 
@@ -38,7 +38,7 @@ SELinux fcontext    type          Context
 
 如上面例子所示，我们可以查询的到每个目录的安全性本文！而目录的设定可以使用正则表达式去指定一个范围。那么如果我们想要增加某些自定义目录的安全性本文呢？举例来说，我想要色设置`/srv/samba`成为 `public_content_t`的类型时，应该如何设置呢？
 
-用semanage命令设置`/srv/samba`目录的默认安全性本文为`public_content_t`：
+用semanage 命令设置`/srv/samba`目录的默认安全性本文为`public_content_t`：
 
 ```shell
 mkdir /srv/samba
@@ -76,9 +76,9 @@ cat /etc/selinux/targeted/contexts/files/file_contexts.local
 ```shell
 restorecon -Rv /srv/samba* #尝试恢复默认值
 ll -Zd /srv/samba
-drwxr-xr-x  root root system_u:object_r:public_content_t /srv/samba/  #有默认值，以后用restorecon命令来修改比较简单！
+drwxr-xr-x  root root system_u:object_r:public_content_t /srv/samba/  #有默认值，以后用restorecon 命令来修改比较简单！
 ```
 
-semanage命令的功能很多，这里主要用到的仅有fcontext这个选项的用法而已。如上所示，你可以使用semanage来查询所有的目录默认值，也能够使用它来增加默认值的设置！
+semanage 命令的功能很多，这里主要用到的仅有fcontext这个选项的用法而已。如上所示，你可以使用semanage来查询所有的目录默认值，也能够使用它来增加默认值的设置！
 
 

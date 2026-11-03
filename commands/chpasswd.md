@@ -5,7 +5,7 @@ chpasswd
 
 ## 补充说明
 
-**chpasswd命令** 是批量更新用户口令的工具，是把一个文件内容重新定向添加到`/etc/shadow`中。
+**chpasswd** 命令 是批量更新用户口令的工具，是把一个文件内容重新定向添加到`/etc/shadow`中。
 
 ###  语法
 
@@ -23,12 +23,12 @@ chpasswd(选项)
 
 ###  实例
 
-先创建用户密码对应文件，格式为`username:password`，如`abc:abc123`，必须以这种格式来书写，并且不能有空行，保存成文本文件user.txt，然后执行chpasswd命令：
+先创建用户密码对应文件，格式为`username:password`，如`abc:abc123`，必须以这种格式来书写，并且不能有空行，保存成文本文件user.txt，然后执行chpasswd 命令：
 
 ```shell
 chpasswd < user.txt
 ```
 
-以上是运用chpasswd命令来批量修改密码。是linux系统管理中的捷径。
+以上是运用chpasswd 命令来批量修改密码。是linux系统管理中的捷径。
 
 

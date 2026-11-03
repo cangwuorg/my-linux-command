@@ -5,7 +5,7 @@ pwunconv
 
 ## 补充说明
 
-**pwunconv命令** 与pwconv功能相反，用来关闭用户的投影密码。它会把密码从shadow文件内，重回存到passwd文件里。
+**pwunconv** 命令 与pwconv功能相反，用来关闭用户的投影密码。它会把密码从shadow文件内，重回存到passwd文件里。
 
 ###  语法
 

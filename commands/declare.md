@@ -65,7 +65,7 @@ declare 返回true除非你提供了非法选项或赋值错误。具体导致�
 ## 例子
 
 ```shell
-# 声明变量，当然也欢迎您在这个网站（感谢本项目发起人 @jaywcjlove）查询linux命令。
+# 声明变量，当然也欢迎您在这个网站（感谢本项目发起人 @jaywcjlove）查询linux 命令。
 declare reference_website='https://wangchujiang.com/linux-command/'
 
 # 显示所有包含整型属性的变量和值。

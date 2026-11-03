@@ -5,7 +5,7 @@ rpmquery
 
 ## 补充说明
 
-**rpmquery命令** 使用多种依据从rpm数据库中查询软件包信息。
+**rpmquery** 命令 使用多种依据从rpm数据库中查询软件包信息。
 
 ###  语法
 
@@ -25,7 +25,7 @@ rpmquery(选项)
 
 ###  实例
 
-使用rpmquery命令查询指定文件所属的软件包：
+使用rpmquery 命令查询指定文件所属的软件包：
 
 ```shell
 [root@localhost ~]# rpmquery -qf /usr/bin/htpasswd

@@ -5,7 +5,7 @@ lsb_release
 
 ## 补充说明
 
-LSB是Linux Standard Base的缩写， **lsb_release命令** 用来显示LSB和特定版本的相关信息。如果使用该命令时不带参数，则默认加上-v参数。
+LSB是Linux Standard Base的缩写， **lsb_release** 命令 用来显示LSB和特定版本的相关信息。如果使用该命令时不带参数，则默认加上-v参数。
 
 ```shell
 -v 显示版本信息。

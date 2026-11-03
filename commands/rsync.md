@@ -5,7 +5,7 @@ rsync
 
 ## 补充说明
 
-**rsync命令** 是一个远程数据同步工具，可通过LAN/WAN快速同步多台主机间的文件。rsync使用所谓的“rsync算法”来使本地和远程两个主机之间的文件达到同步，这个算法只传送两个文件的不同部分，而不是每次都整份传送，因此速度相当快。 rsync是一个功能非常强大的工具，其命令也有很多功能特色选项，我们下面就对它的选项一一进行分析说明。
+**rsync** 命令 是一个远程数据同步工具，可通过LAN/WAN快速同步多台主机间的文件。rsync使用所谓的“rsync算法”来使本地和远程两个主机之间的文件达到同步，这个算法只传送两个文件的不同部分，而不是每次都整份传送，因此速度相当快。 rsync是一个功能非常强大的工具，其命令也有很多功能特色选项，我们下面就对它的选项一一进行分析说明。
 
 ### 语法
 
@@ -56,7 +56,7 @@ rsync [OPTION]... rsync://[USER@]HOST[:PORT]/SRC [DEST]
 -x, --one-file-system 不要跨越文件系统边界。
 -B, --block-size=SIZE 检验算法使用的块尺寸，默认是700字节。
 -e, --rsh=command 指定使用rsh、ssh方式进行数据同步。
---rsync-path=PATH 指定远程服务器上的rsync命令所在路径信息。
+--rsync-path=PATH 指定远程服务器上的rsync 命令所在路径信息。
 -C, --cvs-exclude 使用和CVS一样的方法自动忽略文件，用来排除那些不希望传输的文件。
 --existing 仅仅更新那些已经存在于DST的文件，而不备份那些新创建的文件。
 --delete 删除那些DST中SRC没有的文件。
@@ -106,7 +106,7 @@ service sshd start
 
  **使用rsync进行同步**
 
-接下来就可以在客户端使用rsync命令来备份服务端上的数据了，SSH方式是通过系统用户来进行备份的，如下：
+接下来就可以在客户端使用rsync 命令来备份服务端上的数据了，SSH方式是通过系统用户来进行备份的，如下：
 
 ```shell
 rsync -vzrtopg --progress -e ssh --delete work@172.16.78.192:/www/* /databack/experiment/rsync

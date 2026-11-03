@@ -5,7 +5,7 @@ tftp
 
 ## 补充说明
 
-**tftp命令** 用在本机和tftp服务器之间使用TFTP协议传输文件。
+**tftp** 命令 用在本机和tftp服务器之间使用TFTP协议传输文件。
 
 TFTP是用来下载远程文件的最简单网络协议，它其于UDP协议而实现。嵌入式linux的tftp开发环境包括两个方面：一是linux服务器端的tftp-server支持，二是嵌入式目标系统的tftp-client支持。因为u-boot本身内置支持tftp-client，所以嵌入式目标系统端就不用配置了。下面就详细介绍一下linux服务器端tftp-server的配置。
 
@@ -104,7 +104,7 @@ tftp>put <upload file>
 tftp>q
 ```
 
- **6、tftp命令用法如下** 
+ **6、tftp 命令用法如下** 
 
 ```shell
 tftp your-ip-address
@@ -131,7 +131,7 @@ tftp your-ip-address
 
 修改`/etc/sysconfig/selinux`,将SELINUX设定为disable，使用命令`setenforce 0`让selinux配置文件生效。
 
- **8、Busybox中tftp命令的用法** 
+ **8、Busybox中tftp 命令的用法** 
 
 命令格式为：
 

@@ -5,7 +5,7 @@ lnstat
 
 ## 补充说明
 
-**lnstat命令** 用来显示Linux系统的网路状态。
+**lnstat** 命令 用来显示Linux系统的网路状态。
 
 ###  语法
 

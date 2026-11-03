@@ -5,7 +5,7 @@ restorecon
 
 ## 补充说明
 
-**restorecon命令** 用来恢复SELinux文件属性即恢复文件的安全上下文。
+**restorecon** 命令 用来恢复SELinux文件属性即恢复文件的安全上下文。
 
 ###  语法
 

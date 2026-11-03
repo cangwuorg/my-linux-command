@@ -5,7 +5,7 @@ domainname
 
 ## 补充说明
 
-**domainname命令** 用于显示和设置系统的NIS域名。
+**domainname** 命令 用于显示和设置系统的NIS域名。
 
 ###  语法
 

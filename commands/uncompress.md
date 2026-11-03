@@ -5,7 +5,7 @@ uncompress
 
 ## 补充说明
 
-**uncompress命令** 用来解压缩由compress命令压缩后产生的“.Z”压缩包。
+**uncompress** 命令 用来解压缩由compress 命令压缩后产生的“.Z”压缩包。
 
 ###  语法
 

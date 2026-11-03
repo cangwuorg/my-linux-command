@@ -5,7 +5,7 @@ objdump
 
 ## 补充说明
 
-**objdump命令** 是用查看目标文件或者可执行的目标文件的构成的gcc工具。
+**objdump** 命令 是用查看目标文件或者可执行的目标文件的构成的gcc工具。
 
 ###  选项
 
@@ -171,7 +171,7 @@ mytest.o:     file format elf32-i386
 rw-r--r-- 0/0    727 Jul 13 15:32 2011 mytest.o 
 ```
 
- **这里，libmy2.a是一个使用ar命令将多个*.o目标文件打包而生成的静态库。命令的输出类似`ar -tv`，相比较`ar -tv`输出如下： ** 
+ **这里，libmy2.a是一个使用ar 命令将多个*.o目标文件打包而生成的静态库。命令的输出类似`ar -tv`，相比较`ar -tv`输出如下： ** 
 
 ```shell
 [root@localhost test]# ar -tv libmy2.a 
@@ -349,7 +349,7 @@ SYMBOL TABLE:
 0000000c g     F .text  00000013 _Z10printTest2v 
 ```
 
-这里，输出的信息类似`nm -s`命令的输出，相比较之下，nm命令的输出如下： 
+这里，输出的信息类似`nm -s`命令的输出，相比较之下，nm 命令的输出如下： 
 
 ```shell
 [root@localhost test]# nm -s mytest.o 

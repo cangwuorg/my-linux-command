@@ -5,7 +5,7 @@ ip6tables-restore
 
 ## 补充说明
 
-**ip6tables-restore命令** 用来还原ip6tables表。
+**ip6tables-restore** 命令 用来还原ip6tables表。
 
 ###  语法
 

@@ -5,7 +5,7 @@ rpm2cpio
 
 ## 补充说明
 
-**rpm2cpio命令** 用于将rpm软件包转换为cpio格式的文件。
+**rpm2cpio** 命令 用于将rpm软件包转换为cpio格式的文件。
 
 ###  语法
 

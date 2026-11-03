@@ -26,7 +26,7 @@ script(选项)(参数)
 -o, --output-limit size   # 限制终端数据文件和时间日志文件的大小，当文件大小达到此限制就会退出子进程
                           # size 的单位可以设置为：KiB(=1024)、KB(=1000)、MiB(1024*1024)、MB(=1000*1000)
                           # 同理还支持 GiB TiB PiB EiB ZiB YiB GB TB PB EB ZB YB
--q, --quiet               # 安静模式。启动和退出script命令不显示任何提示
+-q, --quiet               # 安静模式。启动和退出script 命令不显示任何提示
 -t[file], --timing[=file] # 输出时间日志信息到标准错误(stderr)或者文件
 -V, --version             # 显示版本信息并退出
 -h, --help                # 显示帮助文本并退出

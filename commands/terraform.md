@@ -5,7 +5,7 @@ HashiCorp 基础设施即代码（IaC）工具
 
 ## 补充说明
 
-**terraform命令** 是 HashiCorp 开发的开源基础设施即代码工具，使用声明式的 HCL（HashiCorp Configuration Language）语法描述云资源，实现“代码管理基础设施”。它支持 AWS、Azure、GCP、阿里云、Kubernetes 等数百种云平台和服务提供商，是目前最流行的跨云 IaC 工具之一。
+**terraform** 命令 是 HashiCorp 开发的开源基础设施即代码工具，使用声明式的 HCL（HashiCorp Configuration Language）语法描述云资源，实现“代码管理基础设施”。它支持 AWS、Azure、GCP、阿里云、Kubernetes 等数百种云平台和服务提供商，是目前最流行的跨云 IaC 工具之一。
 
 terraform 的核心概念包括：配置文件（.tf 文件）描述目标状态、`terraform init` 初始化工作目录与插件、`terraform plan` 预览将要执行的变更、`terraform apply` 应用变更创建/修改资源、`terraform destroy` 销毁资源。它将资源状态记录在状态文件（默认 `terraform.tfstate`）中，以此对比实际环境与代码声明之间的差异。
 

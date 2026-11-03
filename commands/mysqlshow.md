@@ -5,7 +5,7 @@ mysqlshow
 
 ## 补充说明
 
-**mysqlshow命令** 用于显示mysql服务器中数据库、表和列表信息。
+**mysqlshow** 命令 用于显示mysql服务器中数据库、表和列表信息。
 
 ### 语法
 

@@ -5,9 +5,9 @@ ppp-off
 
 ## 补充说明
 
-**ppp-off命令** 是Slackware发行版内附的程序，让用户切断PPP（Point-to-Point Protocol，点对点协议）的网络连线。PPP是一种数据链路层协议，用于在两个节点之间建立直接的连接，常用于拨号上网或串行线路通信。
+**ppp-off** 命令 是Slackware发行版内附的程序，让用户切断PPP（Point-to-Point Protocol，点对点协议）的网络连线。PPP是一种数据链路层协议，用于在两个节点之间建立直接的连接，常用于拨号上网或串行线路通信。
 
-ppp-off命令会终止所有活跃的PPP连接，释放相关的网络资源和设备。执行后，所有通过PPP建立的连接都会被断开。
+ppp-off 命令会终止所有活跃的PPP连接，释放相关的网络资源和设备。执行后，所有通过PPP建立的连接都会被断开。
 
 ### 概要
 
@@ -26,7 +26,7 @@ ppp-off [选项]
 
 ### 参数
 
-ppp-off命令不接受文件参数，执行后会自动查找并断开所有活跃的PPP连接。
+ppp-off 命令不接受文件参数，执行后会自动查找并断开所有活跃的PPP连接。
 
 ### 实例
 
@@ -60,8 +60,8 @@ killall pppd
 
 ### 注意
 
-1. ppp-off命令主要适用于Slackware发行版，其他发行版可能没有预装此命令。
-2. 在现代Linux系统中，更推荐使用NetworkManager或pppd自带的poff命令来管理PPP连接。
+1. ppp-off 命令主要适用于Slackware发行版，其他发行版可能没有预装此命令。
+2. 在现代Linux系统中，更推荐使用NetworkManager或pppd自带的poff 命令来管理PPP连接。
 3. PPP协议已被逐渐淘汰，大多数现代网络连接不再使用PPP协议。
-4. 如果需要断开PPPoE连接（宽带拨号），可以使用ppp-off或poff命令。
+4. 如果需要断开PPPoE连接（宽带拨号），可以使用ppp-off或poff 命令。
 5. 执行ppp-off后，PPP相关的网络接口（如ppp0）将被删除。

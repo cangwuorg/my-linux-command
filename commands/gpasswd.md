@@ -5,7 +5,7 @@ Linux下工作组文件的管理工具
 
 ## 补充说明
 
-**gpasswd命令** 是Linux下工作组文件`/etc/group`和`/etc/gshadow`管理工具。
+**gpasswd** 命令 是Linux下工作组文件`/etc/group`和`/etc/gshadow`管理工具。
 
 ###  语法
 

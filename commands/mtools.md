@@ -5,7 +5,7 @@ mtools
 
 ## 补充说明
 
-**mtools命令** 显示mtools支持的指令，mtools为MS-DOS文件系统的工具程序，可模拟许多MS-DOS的指令。这些指令都是mtools的符号连接，因此会有一些共同的特性。
+**mtools** 命令 显示mtools支持的指令，mtools为MS-DOS文件系统的工具程序，可模拟许多MS-DOS的指令。这些指令都是mtools的符号连接，因此会有一些共同的特性。
 
 ###  语法
 
@@ -30,7 +30,7 @@ mtools(选项)
 
 ###  实例
 
-使用mtools命令显示其支持的所有的指令，输入如下命令：
+使用mtools 命令显示其支持的所有的指令，输入如下命令：
 
 ```shell
 [root@localhost ~]# mtools     #显示所有支持的指令名称

@@ -5,7 +5,7 @@ split
 
 ## 补充说明
 
-**split命令** 可以将一个大文件分割成很多个小文件，有时需要将文件分割成更小的片段，比如为提高可读性，生成日志等。
+**split** 命令 可以将一个大文件分割成很多个小文件，有时需要将文件分割成更小的片段，比如为提高可读性，生成日志等。
 
 ###  选项
 
@@ -28,7 +28,7 @@ split
 102400 bytes (102 kB) copied, 0.00043 seconds, 238 MB/s
 ```
 
-使用split命令将上面创建的date.file文件分割成大小为10KB的小文件：
+使用split 命令将上面创建的date.file文件分割成大小为10KB的小文件：
 
 ```shell
 [root@localhost split]# split -b 10k date.file 

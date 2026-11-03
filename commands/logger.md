@@ -5,7 +5,7 @@ logger
 
 ## 补充说明
 
-**logger命令** 是用于往系统中写入日志，他提供一个shell命令接口到syslog系统模块
+**logger** 命令 是用于往系统中写入日志，他提供一个shell 命令接口到syslog系统模块
 
 ###  语法
 

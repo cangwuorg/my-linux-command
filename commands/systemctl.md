@@ -5,7 +5,7 @@ Systemd服务管理器
 
 ## 补充说明
 
-**systemctl命令** 是systemd系统的核心控制工具，用于管理系统服务和系统状态。systemd是Linux系统中最早的初始化系统（init system），systemctl可以启动、停止、重启服务，查看服务状态，管理系统运行级别等。
+**systemctl** 命令 是systemd系统的核心控制工具，用于管理系统服务和系统状态。systemd是Linux系统中最早的初始化系统（init system），systemctl可以启动、停止、重启服务，查看服务状态，管理系统运行级别等。
 
 systemd替代了传统的SysVinit，提供了更快的系统启动速度、并行启动服务、按需启动守护进程等功能。在现代Linux发行版（如CentOS 7+、Ubuntu 16.04+、Debian 8+）中，systemd已成为默认的init系统。
 
@@ -229,7 +229,7 @@ emergency.target        # 紧急模式
 
 ### 注意
 
-1. systemctl命令需要root权限才能管理服务，普通用户只能查看自己用户单元的状态。
+1. systemctl 命令需要root权限才能管理服务，普通用户只能查看自己用户单元的状态。
 2. 修改服务文件后，需要执行`systemctl daemon-reload`重新加载配置。
 3. `systemctl restart`会先停止再启动服务，可能导致短暂中断；`systemctl reload`只重新加载配置。
 4. 使用`systemctl enable`设置开机自启，但不会立即启动服务，需要配合`start`命令。

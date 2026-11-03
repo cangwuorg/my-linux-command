@@ -75,7 +75,7 @@ INT     2    中断（同 Ctrl + C）
 QUIT    3    退出（同 Ctrl + \）
 KILL    9    强制终止
 TERM   15    终止
-CONT   18    继续（与STOP相反，fg/bg命令）
+CONT   18    继续（与STOP相反，fg/bg 命令）
 STOP   19    停止（不能被捕获或忽略）
 TSTP   20    终端停止（通常由 Ctrl + Z 触发）
 ```

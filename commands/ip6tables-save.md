@@ -5,7 +5,7 @@ ip6tables-save
 
 ## 补充说明
 
-**ip6tables-save命令** 将Linux内核中ip6tables表导出到标准输出设备上。
+**ip6tables-save** 命令 将Linux内核中ip6tables表导出到标准输出设备上。
 
 ###  语法
 

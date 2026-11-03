@@ -5,7 +5,7 @@ startx
 
 ## 补充说明
 
-**startx命令** 用来启动X Window，实际上启动X Window的程序为xinit。
+**startx** 命令 用来启动X Window，实际上启动X Window的程序为xinit。
 
 ###  语法
 
@@ -65,9 +65,9 @@ startx -m mwm
  endif
 ```
 
-对于工作站，startup脚本中的最后一行应该是前台aixterm命令，该命令带有`-C`选项表示控制台信息。对于X终端，startup脚本中的最后一行应该是不带有`-C`选项的前台aixterm命令。另外，由于某些X终端在关闭时不终止telnet会话，所以用户必须在使用热键切换至X会话前退出当前的telnet会话。
+对于工作站，startup脚本中的最后一行应该是前台aixterm 命令，该命令带有`-C`选项表示控制台信息。对于X终端，startup脚本中的最后一行应该是不带有`-C`选项的前台aixterm 命令。另外，由于某些X终端在关闭时不终止telnet会话，所以用户必须在使用热键切换至X会话前退出当前的telnet会话。
 
-`/usr/lib/X11/xdm/Xsession`文件中的xdm命令也可以使用startx命令。这为xdm命令提供了startx命令的功能。
+`/usr/lib/X11/xdm/Xsession`文件中的xdm 命令也可以使用startx 命令。这为xdm 命令提供了startx 命令的功能。
 
 以下是启动X会话一贯使用的文件名。
 

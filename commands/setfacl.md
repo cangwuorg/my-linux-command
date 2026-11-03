@@ -5,7 +5,7 @@ setfacl
 
 ## 补充说明
 
-**setfacl命令** 是用来在命令行里设置ACL（访问控制列表）。在命令行里，一系列的命令跟随以一系列的文件名。
+**setfacl** 命令 是用来在命令行里设置ACL（访问控制列表）。在命令行里，一系列的命令跟随以一系列的文件名。
 
 ###  选项
 
@@ -31,9 +31,9 @@ setfacl
 *   选项`-m(--modify)`和`-M(--modify-file)`选项修改文件或目录的acl规则。
 *   选项`-x(--remove)`和`-X(--remove-file)`选项删除acl规则。
 
-当使用-M，-X选项从文件中读取规则时，setfacl接受getfacl命令输出的格式。每行至少一条规则，以#开始的行将被视为注释。
+当使用-M，-X选项从文件中读取规则时，setfacl接受getfacl 命令输出的格式。每行至少一条规则，以#开始的行将被视为注释。
 
-当在不支持ACLs的文件系统上使用setfacl命令时，setfacl将修改文件权限位。如果acl规则并不完全匹配文件权限位，setfacl将会修改文件权限位使其尽可能的反应acl规则，并会向standard error发送错误消息，以大于0的状态返回。
+当在不支持ACLs的文件系统上使用setfacl 命令时，setfacl将修改文件权限位。如果acl规则并不完全匹配文件权限位，setfacl将会修改文件权限位使其尽可能的反应acl规则，并会向standard error发送错误消息，以大于0的状态返回。
 
  **权限** 
 
@@ -41,7 +41,7 @@ setfacl
 
  **ACL规则** 
 
-setfacl命令可以识别以下的规则格式：
+setfacl 命令可以识别以下的规则格式：
 
 ```shell
 [d[efault]:] [u[ser]:]uid [:perms]  指定用户的权限，文件所有者的权限（如果uid没有指定）。
@@ -77,7 +77,7 @@ ACL_MASK：定义了ACL_USER, ACL_GROUP_OBJ和ACL_GROUP的最大权限 (这个�
 ACL_OTHER：相当于Linux里other的permission
 ```
 
-让我们来据个例子说明一下，下面我们就用getfacl命令来查看一个定义好了的ACL文件：
+让我们来据个例子说明一下，下面我们就用getfacl 命令来查看一个定义好了的ACL文件：
 
 ```shell
 [root@localhost ~]# getfacl ./test.txt
@@ -263,9 +263,9 @@ other::r--
 
  **ACL相关命令** 
 
-前面的例子中我们都注意到了getfacl命令是用来读取文件的ACL，setfacl是用来设定文件的Acess ACL。这里还有一个chacl是用来改变文件和目录的Access ACL and Default ACL，它的具体参数大家可以去看man page。我只想提及一下`chacl -B`。它可以彻底删除文件或者目录的ACL属性(包括Default ACL)，比如你即使用了`setfacl -x`删除了所有文件的ACL属性，那个+号还是会出现在文件的末尾，所以正确的删除方法应该是用`chacl -B`用cp来复制文件的时候我们现在可以加上`-p`选项。这样在拷贝文件的时候也将拷贝文件的ACL属性，对于不能拷贝的ACL属性将给出警告。
+前面的例子中我们都注意到了getfacl 命令是用来读取文件的ACL，setfacl是用来设定文件的Acess ACL。这里还有一个chacl是用来改变文件和目录的Access ACL and Default ACL，它的具体参数大家可以去看man page。我只想提及一下`chacl -B`。它可以彻底删除文件或者目录的ACL属性(包括Default ACL)，比如你即使用了`setfacl -x`删除了所有文件的ACL属性，那个+号还是会出现在文件的末尾，所以正确的删除方法应该是用`chacl -B`用cp来复制文件的时候我们现在可以加上`-p`选项。这样在拷贝文件的时候也将拷贝文件的ACL属性，对于不能拷贝的ACL属性将给出警告。
 
-mv命令将会默认地移动文件的ACL属性，同样如果操作不允许的情况下会给出警告。
+mv 命令将会默认地移动文件的ACL属性，同样如果操作不允许的情况下会给出警告。
 
  **需要注意的几点** 
 
@@ -275,6 +275,6 @@ mv命令将会默认地移动文件的ACL属性，同样如果操作不允许的
 mount -o remount, acl [mount point]
 ```
 
-如果用chmod命令改变Linux file permission的时候相应的ACL值也会改变，反之改变ACL的值，相应的file permission也会改变。
+如果用chmod 命令改变Linux file permission的时候相应的ACL值也会改变，反之改变ACL的值，相应的file permission也会改变。
 
 

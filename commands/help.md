@@ -5,7 +5,7 @@ help
 
 ## 补充说明
 
-**help命令** help命令只能显示bash内建命令的帮助信息，而对于外部命令的帮助信息只能使用man或者info命令查看。
+**help** 命令 help 命令只能显示bash内建命令的帮助信息，而对于外部命令的帮助信息只能使用man或者info 命令查看。
 
 ###  语法
 
@@ -32,9 +32,9 @@ Q：有哪些命令是bash内建命令？我如何判断一个命令是否为bas
 
 A：您可以在终端使用 'man builtin' 或 'man builtins' 来获取；您可以查看bash内建命令 'type' 的帮助信息。
 
-Q：那么help命令本身的帮助信息如何获取？
+Q：那么help 命令本身的帮助信息如何获取？
 
-A：把help作为参数传给help命令；）
+A：把help作为参数传给help 命令；）
 
 Q：为什么echo也可以用 'man echo' 来查看帮助信息？
 
@@ -51,10 +51,10 @@ A：限于篇幅和主题，您可以在终端执行 'man bash' ， 'info bash' 
 
 ###  实例
 
-使用help命令显示shell内部shopt命令的帮助信息，输入如下命令：
+使用help 命令显示shell内部shopt 命令的帮助信息，输入如下命令：
 
 ```shell
-help shopt                #获取shopt命令的帮助信息
+help shopt                #获取shopt 命令的帮助信息
 shopt: shopt [-pqsu] [-o long-option] optname [optname...]
     Toggle the values of variables controlling optional behavior.
     The -s flag means to enable (set) each OPTNAME; the -u flag

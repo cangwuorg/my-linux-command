@@ -5,7 +5,7 @@ bzless
 
 ## 补充说明
 
-**bzless命令** 是增强“.bz2”压缩包查看器，bzless比bzmore命令功能更加强大。
+**bzless** 命令 是增强“.bz2”压缩包查看器，bzless比bzmore 命令功能更加强大。
 
 ###  语法
 

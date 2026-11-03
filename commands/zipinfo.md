@@ -5,7 +5,7 @@ zipinfo
 
 ## 补充说明
 
-**zipinfo命令** 用来列出压缩文件信息。执行zipinfo指令可得知zip压缩文件的详细信息。
+**zipinfo** 命令 用来列出压缩文件信息。执行zipinfo指令可得知zip压缩文件的详细信息。
 
 ###  语法
 

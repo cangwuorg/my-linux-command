@@ -5,7 +5,7 @@ showmount
 
 ## 补充说明
 
-**showmount命令** 查询“mountd”守护进程，以显示NFS服务器加载的信息。
+**showmount** 命令 查询“mountd”守护进程，以显示NFS服务器加载的信息。
 
 ###  语法
 
