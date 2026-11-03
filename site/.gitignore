@@ -1,0 +1,5 @@
+node_modules
+dist
+src/data/commands.json
+public/command-content.json
+.DS_Store
